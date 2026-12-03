@@ -7,10 +7,9 @@
 <meta property="og:title" content="phadphungza007 · ระบบสมุดรายวันเฉพาะ ร้านพาดพุง">
 <meta name="description" content="ระบบบัญชีสมุดรายวันเฉพาะ ร้านพาดพุง (งาน AC101) บันทึกสมุดรายวัน 5 เล่ม ผ่านรายการไปบัญชีแยกประเภทและงบทดลองอัตโนมัติ">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf8f3;--fg:#2b2622;--mut:#6f655c;--acink:#a3471f;--card:#fff;--line:#e5ddd2;--ac:#b4532a;--acbg:#fbeee6;--ok:#1f7a4d;--bad:#c0392b;--warn:#8a5c00;--okbg:#e6f4ec;--badbg:#fbe8e5;--warnbg:#fff4d6;--th:#f4eee6;--acfg:#fff;--side:#f3ede4;--fld:#968a7d;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--t-meta:13px;--t-label:14px;--t-body:16px;--t-h2:19px;--t-brand:18px;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){::selection{background:#5a3a28}:root{--bg:#1c1917;--fg:#f1ebe4;--mut:#a89d92;--card:#272320;--line:#3b3530;--ac:#e8845a;--acbg:#3a2a21;--ok:#5fd09a;--bad:#ff8a7a;--warn:#f0c560;--okbg:#18301f;--badbg:#3a1f1b;--warnbg:#3a3018;--th:#2f2a26;--acfg:#1c1917;--side:#221e1b;--acink:#f2a07c;--fld:#7d7268;color-scheme:dark}}
+:root{--bg:#f8f1ea;--fg:#3b2621;--mut:#735850;--acink:#a0436a;--card:#fffaf7;--line:#ecd9ce;--ac:#6b3a2c;--acbg:#fbe4eb;--ok:#1d7449;--bad:#b3362a;--warn:#845700;--okbg:#e6f4ec;--badbg:#fbe8e5;--warnbg:#fff4d6;--th:#f7e6e9;--acfg:#fff8f3;--side:#4e2f27;--fld:#9a7e71;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--t-meta:13px;--t-label:14px;--t-body:16px;--t-h2:28px;--t-brand:18px;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);color-scheme:light;--choco:#4e2f27;--choco-d:#3d2520;--pink:#f2b8c9;--pink-l:#fbe4eb;--pink-d:#d98aa5;--rose:#a84f76;--sidetx:#fbefe9;--sidemut:#f0c3d2;--disp:"Charm","Sarabun",serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:var(--t-body);line-height:1.6;-webkit-text-size-adjust:100%}
 h1,h2{line-height:1.35}h2{text-wrap:balance}
@@ -67,6 +66,7 @@ tr.ref td{color:var(--mut);font-size:var(--t-meta);border-bottom:none}
 .nav{display:flex;flex-direction:column;gap:var(--s4)}
 .navsel{display:none;width:100%;font-weight:600}
 .grp{display:flex;flex-direction:column;gap:var(--s1)}.grp>span{font-size:var(--t-meta);color:var(--mut);font-weight:600;padding:0 var(--s3)}.grp>div{display:flex;flex-direction:column;gap:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nv{width:100%;text-align:left;border:0;background:transparent;padding:var(--s2) var(--s3);border-radius:8px;line-height:1.35}
 .nv:hover{background:var(--card)}.nv.cur{background:var(--acbg);color:var(--acink);font-weight:600}
 @media(max-width:1199px){.app{display:block}.side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:var(--s3) var(--s4);gap:var(--s3)}
@@ -128,13 +128,83 @@ ol.steps{margin:var(--s2) 0 0;padding-left:var(--s5);color:var(--mut);font-size:
  details.more>summary::before,details.howto>summary::before{content:"▸";font-size:var(--t-meta)}details[open].more>summary::before,details[open].howto>summary::before{content:"▾"}details.more>summary,details.howto>summary{list-style:none}details.more>summary::-webkit-details-marker,details.howto>summary::-webkit-details-marker{display:none}}
 @media (min-width:1200px) and (max-height:860px){.side{gap:var(--s4);padding-top:var(--s4);padding-bottom:var(--s4)}.nav{gap:var(--s3)}.nv{padding:5px var(--s3)}}
 @media (max-width:1199px) and (max-height:520px){.nav .grp{display:none}.nav .navsel{display:block}}
-@media print{:root{--bg:#fff;--fg:#000;--card:#fff;--th:#eee;--mut:#444;--line:#bbb;--side:#fff;color-scheme:light}.noprint{display:none!important}body{background:#fff;color:#000;font-size:12px}.sc,.card{border:none}th{background:#eee}.app{display:block}.side{position:static;height:auto;background:none;border:0;padding:0 0 var(--s3)}.main{padding:0}.mw{max-width:none}}
-</style></head><body><a class="skip" href="#main">ข้ามไปที่เนื้อหา</a><div class="app">
-<aside class="side">
-<div class="brand"><h1><span>ระบบสมุดรายวันเฉพาะ</span> <span>ร้านพาดพุง</span></h1></div>
+
+/* ===== ธีมช็อกโกแลต-ชมพูลายลูกไม้ (วาดเองทั้งหมด) ===== */
+html{background:#fde3e8;scrollbar-color:var(--pink-d) #fde3e8}
+body{background:radial-gradient(circle,var(--choco-d) 0 6px,transparent 7px) 0 0/112px 112px,radial-gradient(circle,var(--choco-d) 0 6px,transparent 7px) 56px 56px/112px 112px,#fde3e8;padding:var(--s7) var(--s5)}
+::selection{background:var(--pink);color:var(--choco-d)}
+.frame{max-width:1320px;margin:0 auto;background:var(--choco-d);border-radius:20px;padding:10px;box-shadow:0 24px 48px -16px rgba(61,37,32,.55)}
+.hero .ribbon{height:64px;border-radius:12px 12px 0 0;background:linear-gradient(transparent 38%,#f6c4d2 38%,#f6c4d2 46%,#e6a3b8 46%,#e6a3b8 52%,transparent 52%),linear-gradient(#5a3529,var(--choco));position:relative}
+.hero .ribbon::after{content:"";position:absolute;right:9%;top:2px;width:104px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34' viewBox='0 0 60 34'%3E%3Cpath d='M30 17C22 6 8 2 4 8C1 13 4 24 12 25C20 26 26 21 30 17Z' fill='%23f4b6c8' stroke='%23c47592' stroke-width='1.2'/%3E %3Cpath d='M30 17C38 6 52 2 56 8C59 13 56 24 48 25C40 26 34 21 30 17Z' fill='%23f4b6c8' stroke='%23c47592' stroke-width='1.2'/%3E %3Cpath d='M26 15C20 10 12 8 8 11M34 15C40 10 48 8 52 11' fill='none' stroke='%23fde6ee' stroke-width='2' stroke-linecap='round'/%3E %3Cpath d='M28 19L19 33L24 31.5L26.5 34L31 20Z' fill='%23eaa0b8' stroke='%23c47592' stroke-width='1'/%3E %3Cpath d='M32 19L41 33L36 31.5L33.5 34L29 20Z' fill='%23eaa0b8' stroke='%23c47592' stroke-width='1'/%3E %3Crect x='25.5' y='11.5' width='9' height='11' rx='3.5' fill='%23f8cdda' stroke='%23c47592' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.chocbar{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='56' viewBox='0 0 72 56'%3E %3Crect width='72' height='56' fill='%23341e17'/%3E%3Crect x='3' y='3' width='66' height='50' rx='4' fill='%234f2f25'/%3E %3Cpath d='M4.5 51V7.5a3 3 0 0 1 3-3h60' fill='none' stroke='%236e4535' stroke-width='3'/%3E %3Cpath d='M67.5 5v43.5a3 3 0 0 1-3 3H5' fill='none' stroke='%232a1712' stroke-width='3'/%3E %3Crect x='13' y='12' width='46' height='32' rx='3' fill='%23583529'/%3E%3C/svg%3E") center/72px 56px;display:flex;align-items:center;justify-content:center;gap:var(--s5);padding:var(--s6) var(--s4);border-top:3px solid #2a1712;border-bottom:3px solid #2a1712}
+.choc{flex:0 0 150px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='96' viewBox='0 0 150 96'%3E %3Cdefs%3E%3CclipPath id='h'%3E%3Cpath d='M45 74C20 56 4 42 4 24C4 12 13 4 24 4C33 4 40 9 45 16C50 9 57 4 66 4C77 4 86 12 86 24C86 42 70 56 45 74Z'/%3E%3C/clipPath%3E%3C/defs%3E %3Cg transform='translate(52 10)'%3E %3Cpath d='M45 74C20 56 4 42 4 24C4 12 13 4 24 4C33 4 40 9 45 16C50 9 57 4 66 4C77 4 86 12 86 24C86 42 70 56 45 74Z' fill='%235b3326' stroke='%232a1712' stroke-width='3'/%3E %3Cg clip-path='url(%23h)' stroke='%2343251b' stroke-width='3'%3E%3Cpath d='M-10 20L60 90M10 0L90 80M30 -10L100 60M-20 40L40 100M100 20L30 90M80 0L0 80M60 -10L-10 60M110 40L50 100'/%3E%3C/g%3E %3Cpath d='M45 66C26 52 13 41 13 26C13 17 19 12 26 12C34 12 40 17 45 24C50 17 56 12 64 12C71 12 77 17 77 26C77 41 64 52 45 66Z' fill='none' stroke='%237a4a38' stroke-width='2'/%3E %3Cpath d='M45 50C37 44 31 39 31 32C31 28 34 25 38 25C41 25 43.5 27 45 30C46.5 27 49 25 52 25C56 25 59 28 59 32C59 39 53 44 45 50Z' fill='%23f4b6c8' stroke='%23fff3f6' stroke-width='2'/%3E %3C/g%3E %3Cg transform='translate(30 58)'%3E%3Ccircle r='22' fill='%23f3c6d2' stroke='%232a1712' stroke-width='2.5'/%3E %3Cpath d='M-18 -8C-8 -2 8 -14 18 -6M-20 4C-8 10 8 -2 20 6M-14 15C-4 19 6 11 14 17' fill='none' stroke='%236b3a2c' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E %3Cg transform='translate(26 22)'%3E%3Ccircle r='15' fill='%236b3a2c' stroke='%232a1712' stroke-width='2.5'/%3E %3Cpath d='M-10 -4C-4 0 4 -8 10 -3M-11 5C-4 9 5 1 11 6' fill='none' stroke='%23f4b6c8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/g%3E %3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}.choc.r{transform:scaleX(-1)}
+.plaque{position:relative;background:#fbf3ec;border-radius:6px;padding:var(--s4) var(--s7) var(--s3);text-align:center;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--pink),0 0 0 9px var(--choco-d),0 10px 18px 4px rgba(0,0,0,.35);outline:2px dashed var(--pink-d);outline-offset:-8px;min-width:0}
+.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:72px;height:42px;margin-top:-21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34' viewBox='0 0 60 34'%3E%3Cpath d='M30 17C22 6 8 2 4 8C1 13 4 24 12 25C20 26 26 21 30 17Z' fill='%23f4b6c8' stroke='%23c47592' stroke-width='1.2'/%3E %3Cpath d='M30 17C38 6 52 2 56 8C59 13 56 24 48 25C40 26 34 21 30 17Z' fill='%23f4b6c8' stroke='%23c47592' stroke-width='1.2'/%3E %3Cpath d='M26 15C20 10 12 8 8 11M34 15C40 10 48 8 52 11' fill='none' stroke='%23fde6ee' stroke-width='2' stroke-linecap='round'/%3E %3Cpath d='M28 19L19 33L24 31.5L26.5 34L31 20Z' fill='%23eaa0b8' stroke='%23c47592' stroke-width='1'/%3E %3Cpath d='M32 19L41 33L36 31.5L33.5 34L29 20Z' fill='%23eaa0b8' stroke='%23c47592' stroke-width='1'/%3E %3Crect x='25.5' y='11.5' width='9' height='11' rx='3.5' fill='%23f8cdda' stroke='%23c47592' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat}.plaque::before{left:-46px;transform:rotate(-90deg)}.plaque::after{right:-46px;transform:rotate(90deg)}
+.plaque h1{margin:0;font-family:var(--disp);font-weight:700;color:var(--choco);line-height:1.5}
+.plaque .pl-a{display:block;font-size:20px;color:var(--rose)}.plaque .pl-b{display:block;font-size:46px;letter-spacing:.01em}
+.lace{height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='56' viewBox='0 0 40 56'%3E %3Crect width='40' height='12' fill='%23fbf1ec'/%3E %3Ccircle cx='10' cy='6' r='2.2' fill='%233d2520'/%3E%3Ccircle cx='30' cy='6' r='2.2' fill='%233d2520'/%3E %3Ccircle cx='20' cy='6' r='1' fill='%233d2520'/%3E%3Ccircle cx='0' cy='6' r='1' fill='%233d2520'/%3E%3Ccircle cx='40' cy='6' r='1' fill='%233d2520'/%3E %3Crect y='12' width='40' height='3' fill='%23d98aa5'/%3E %3Cpath d='M0 15H40V28C35 33 25 33 20 28S5 23 0 28Z' fill='%23f4c3d1'/%3E %3Cpath d='M2 20C8 17 14 17 20 20S32 23 38 20' fill='none' stroke='%23fde9ef' stroke-width='2.4' stroke-linecap='round'/%3E %3Cpath d='M20 27c-1.7-1.3-3.2-2.3-3.2-3.7a1.6 1.6 0 0 1 3.2-.4 1.6 1.6 0 0 1 3.2.4c0 1.4-1.5 2.4-3.2 3.7z' fill='%233d2520'/%3E %3Cpath d='M0 33H40V39A10 10 0 0 1 20 39A10 10 0 0 1 0 39Z' fill='%23fbf1ec'/%3E %3Ccircle cx='10' cy='41' r='5' fill='none' stroke='%23d98aa5' stroke-width='1.2'/%3E%3Ccircle cx='30' cy='41' r='5' fill='none' stroke='%23d98aa5' stroke-width='1.2'/%3E %3Ccircle cx='10' cy='41' r='1.8' fill='%233d2520'/%3E%3Ccircle cx='30' cy='41' r='1.8' fill='%233d2520'/%3E %3Ccircle cx='20' cy='36' r='1.1' fill='%233d2520'/%3E%3Ccircle cx='0' cy='36' r='1.1' fill='%233d2520'/%3E%3Ccircle cx='40' cy='36' r='1.1' fill='%233d2520'/%3E %3C/svg%3E") 0 0/40px 56px repeat-x}.lace-b{transform:scaleY(-1)}
+.stripes{background:repeating-linear-gradient(135deg,#5b392d 0 26px,#4f3027 26px 52px);padding:var(--s6)}
+.panel{position:relative;background:var(--bg);border-radius:16px;border:6px solid var(--choco-d);overflow:hidden;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
+.panel::before,.panel::after{content:"";position:absolute;left:0;right:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E %3Cpath d='M0 0H24V4A6 6 0 0 1 12 4A6 6 0 0 1 0 4Z' fill='%23fbe4eb'/%3E %3Cpath d='M24 4A6 6 0 0 1 12 4A6 6 0 0 1 0 4' fill='none' stroke='%23f2b8c9' stroke-width='1.4'/%3E %3Ccircle cx='6' cy='4.5' r='1.2' fill='%23d98aa5'/%3E%3Ccircle cx='18' cy='4.5' r='1.2' fill='%23d98aa5'/%3E%3C/svg%3E") 0 0/24px 12px repeat-x;z-index:2;pointer-events:none}.panel::before{top:0}.panel::after{bottom:0;transform:scaleY(-1)}
+.app{min-height:0;grid-template-columns:262px minmax(0,1fr)}
+.side{position:static;height:auto;overflow:visible;background:var(--choco);border-right:0;color:var(--sidetx);padding:var(--s6) var(--s4) var(--s6)}
+.sidein{position:sticky;top:var(--s3);display:flex;flex-direction:column;gap:var(--s5);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7a4c3c transparent}
+.side .meta .sub,.side .stat{color:var(--sidemut)}.side :focus-visible{outline-color:#f6c9d6}
+.grp>span{font-family:var(--disp);font-size:17px;font-weight:700;color:var(--sidemut);padding:0 var(--s1)}.grp>div{gap:var(--s2)}
+.nv{display:flex;align-items:stretch;padding:0;border:2px solid #2f1b15;border-radius:10px;background:#2f1b15;overflow:hidden;color:var(--choco);font-weight:600;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.nv .ni{flex:0 0 38px;display:grid;place-items:center;background:#5e3a2f;color:#fbefe9;font-size:12px;font-weight:700;letter-spacing:.02em}
+.nv .nl{flex:1 1 auto;display:flex;align-items:center;gap:var(--s1);background:#f8efe8;padding:7px var(--s3);border-radius:0 8px 8px 0;text-align:left;transition:background-color .15s ease-out}
+.nv:hover{background:#2f1b15}.nv:hover .nl{background:#fff}
+.nv.cur{background:#2f1b15;color:var(--choco-d)}.nv.cur .ni{background:var(--rose)}.nv.cur .nl{background:#f6c9d6;font-weight:700}
+.nv .nl .ic{color:var(--bad)}
+.main{padding:var(--s6) var(--s6) var(--s7)}
+.bar{border-bottom:2px dotted #e3aabd}
+h2{font-family:var(--disp);font-weight:700;color:var(--rose);letter-spacing:.005em;line-height:1.3}
+h2::after{content:"";display:block;width:208px;max-width:100%;height:20px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34' viewBox='0 0 60 34'%3E%3Cpath d='M30 17C22 6 8 2 4 8C1 13 4 24 12 25C20 26 26 21 30 17Z' fill='%23f4b6c8' stroke='%23c47592' stroke-width='1.2'/%3E %3Cpath d='M30 17C38 6 52 2 56 8C59 13 56 24 48 25C40 26 34 21 30 17Z' fill='%23f4b6c8' stroke='%23c47592' stroke-width='1.2'/%3E %3Cpath d='M26 15C20 10 12 8 8 11M34 15C40 10 48 8 52 11' fill='none' stroke='%23fde6ee' stroke-width='2' stroke-linecap='round'/%3E %3Cpath d='M28 19L19 33L24 31.5L26.5 34L31 20Z' fill='%23eaa0b8' stroke='%23c47592' stroke-width='1'/%3E %3Cpath d='M32 19L41 33L36 31.5L33.5 34L29 20Z' fill='%23eaa0b8' stroke='%23c47592' stroke-width='1'/%3E %3Crect x='25.5' y='11.5' width='9' height='11' rx='3.5' fill='%23f8cdda' stroke='%23c47592' stroke-width='1.2'/%3E%3C/svg%3E") center/36px 20px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12' viewBox='0 0 10 12'%3E %3Crect y='2' width='10' height='8' fill='%23f2b8c9'/%3E%3Crect y='2' width='10' height='1.2' fill='%23d98aa5'/%3E%3Crect y='8.8' width='10' height='1.2' fill='%23d98aa5'/%3E %3Ccircle cx='5' cy='6' r='1.2' fill='%23fff'/%3E%3C/svg%3E") 0 4px/10px 12px repeat-x}
+.tbw h2::after,.welcome h2::after{margin-left:auto;margin-right:auto}.welcome h2{text-align:center}
+.card{background:var(--card);border-color:var(--line);border-radius:14px;box-shadow:0 4px 12px -6px rgba(78,47,39,.18)}
+.sc{background:var(--card);border-color:var(--line);border-radius:12px}
+button,select,input,.btn{border-radius:10px}button.p,button.on{box-shadow:0 2px 0 #2f1b15 inset,0 3px 8px -3px rgba(61,37,32,.5)}
+button.p:hover,button.on:hover{background:#552c21;border-color:#552c21}
+.flow li::before{background:var(--pink-l);color:var(--rose)}
+.pg b{font-family:var(--disp);font-size:18px;color:var(--rose)}
+.navsel{background:#f8efe8;border-color:var(--pink-d)}
+.quick{background:radial-gradient(circle,#5b392d 0 7px,transparent 8px) 0 0/34px 34px,var(--choco);border-radius:0 0 12px 12px;padding:var(--s6) var(--s5) var(--s4);text-align:center}
+.quick nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);max-width:1040px;margin:0 auto}
+.plq{font-family:var(--disp);font-weight:700;font-size:28px;line-height:1.2;color:var(--choco);background:#fbf3ec;border:2px solid var(--choco-d);border-radius:4px;padding:var(--s3) var(--s4);box-shadow:0 0 0 8px var(--pink),0 0 0 10px #fbf1ec;outline:3px dotted #fff;outline-offset:3px;margin:12px}
+.plq:hover{background:#fff;border-color:var(--choco-d)}.plq:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.credit{margin:var(--s5) 0 0;color:var(--sidemut);font-size:var(--t-label)}
+.nv .ni svg{width:18px;height:18px}
+@media (min-width:1200px) and (max-height:860px){.sidein{gap:var(--s4)}.chocbar{padding:var(--s5) var(--s4)}}
+@media(max-width:1199px){
+ .app{display:block}.side{padding:var(--s5) var(--s4) var(--s4)}.sidein{position:static;max-height:none;overflow:visible;gap:var(--s3)}
+ .nav{gap:var(--s3) var(--s5)}.grp>div{gap:var(--s2)}.nv{width:auto}.nv .nl{padding:5px var(--s3)}
+ .main{padding:var(--s5) var(--s4) var(--s6)}.stripes{padding:var(--s4)}
+}
+@media screen and (min-width:1024px){table.tx td:nth-child(3),table.tx td:nth-child(5),table.tx td:nth-child(7){white-space:normal;min-width:120px}}
+@media(max-width:1023px){body{padding:var(--s4) var(--s3)}.stripes{padding:var(--s3)}.main{padding:var(--s4) var(--s2) var(--s6)}}
+@media(max-width:899px){.choc{flex-basis:96px;height:62px}.plaque{padding:var(--s3) var(--s6)}.plaque .pl-b{font-size:38px}}
+@media(max-width:699px){
+ body{padding:var(--s3) var(--s2)}.frame{padding:6px;border-radius:14px}.hero .ribbon{height:40px;border-radius:9px 9px 0 0}.hero .ribbon::after{width:64px;height:38px;right:6%}
+ .choc{display:none}.chocbar{padding:var(--s5) var(--s6)}.plaque{padding:var(--s2) var(--s4)}.plaque::before,.plaque::after{width:52px;height:30px;margin-top:-15px}.plaque::before{left:-36px}.plaque::after{right:-36px}
+ .plaque .pl-a{font-size:16px}.plaque .pl-b{font-size:32px}.lace{height:38px;background-size:27px 38px}
+ .stripes{padding:var(--s2)}.panel{border-width:4px;border-radius:12px}.main{padding:var(--s5) var(--s3) var(--s6)}
+ .quick nav{grid-template-columns:1fr;gap:var(--s2);max-width:340px}.plq{font-size:24px;padding:var(--s2) var(--s3)}
+ h2::after{width:176px}
+}
+@media(max-width:420px){body{padding:0}.frame{border-radius:0;padding:4px}.stripes{padding:4px}.panel{border-width:4px}.main{padding:var(--s4) var(--s2) var(--s5)}}
+@media (prefers-reduced-motion:no-preference){.plq,.nv{transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .15s ease-out}.plq:hover{transform:translateY(-2px)}}
+@media print{:root{--bg:#fff;--fg:#000;--card:#fff;--th:#eee;--mut:#444;--line:#bbb;--side:#fff;color-scheme:light}.noprint{display:none!important}body{background:#fff;color:#000;font-size:12px}.sc,.card{border:none}th{background:#eee}.app{display:block}.side{position:static;height:auto;background:none;border:0;padding:0 0 var(--s3)}.main{padding:0}.mw{max-width:none}
+ body,html{background:#fff;padding:0}.frame,.stripes,.panel{background:none;border:0;padding:0;box-shadow:none;border-radius:0}.panel::before,.panel::after,.lace,.quick,.hero .ribbon,.choc,.plaque::before,.plaque::after,h2::after{display:none}
+ .chocbar{background:none;border:0;padding:0 0 var(--s3);display:block}.plaque{box-shadow:none;outline:0;padding:0;text-align:left;background:none}.plaque h1,.plaque .pl-a,h2{color:#000}.plaque .pl-b{font-size:22px}.plaque .pl-a{font-size:14px}}
+</style></head><body><a class="skip" href="#main">ข้ามไปที่เนื้อหา</a><div class="frame">
+<header class="hero"><div class="ribbon" aria-hidden="true"></div><div class="chocbar"><span class="choc l" aria-hidden="true"></span><div class="plaque"><h1><span class="pl-a">ระบบสมุดรายวันเฉพาะ</span> <span class="pl-b">ร้านพาดพุง</span></h1></div><span class="choc r" aria-hidden="true"></span></div></header>
+<div class="lace" aria-hidden="true"></div>
+<div class="stripes"><div class="panel"><div class="app">
+<aside class="side"><div class="sidein">
 <nav class="nav noprint" id="nav" aria-label="เมนูหลัก"></nav>
 <div class="meta"><p class="sub">กิจการซื้อมาขายไป (เครื่องเขียนและอุปกรณ์การเรียน) · ไม่มี VAT · ระบบสินค้าคงเหลือแบบสิ้นงวด · ข้อมูลสมมติเพื่อการศึกษา · AC101 การบัญชีเบื้องต้น</p><span class="stat noprint" id="stat"></span></div>
-</aside>
+</div></aside>
 <main class="main"><div class="mw">
 <div class="bar noprint"><button class="p" onclick="loadSample()">โหลดตัวอย่าง (18 รายการ)</button>
 <details class="tools"><summary>เครื่องมือ <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="menu" role="group" aria-label="เครื่องมือ">
@@ -150,6 +220,9 @@ ol.steps{margin:var(--s2) 0 0;padding-left:var(--s5);color:var(--mut);font-size:
 <div id="msg" role="status"></div><div id="main" tabindex="-1"></div>
 <p class="sub foot">กิจการซื้อมาขายไป (เครื่องเขียนและอุปกรณ์การเรียน) · ไม่มี VAT · ระบบสินค้าคงเหลือแบบสิ้นงวด · ข้อมูลสมมติเพื่อการศึกษา · AC101 การบัญชีเบื้องต้น</p>
 </div></main>
+</div></div></div>
+<div class="lace lace-b" aria-hidden="true"></div>
+<footer class="quick noprint"><nav aria-label="ทางลัด"><button class="plq" onclick="go('H')">หน้าหลัก</button><button class="plq" onclick="go('L')">บัญชีแยกประเภท</button><button class="plq" onclick="go('T')">งบทดลอง</button></nav><p class="credit">phadphungza007 · งาน AC101 การบัญชีเบื้องต้น · ข้อมูลสมมติเพื่อการศึกษา</p></footer>
 </div>
 <script>
 /* ================= ผังบัญชี ================= */
@@ -259,7 +332,7 @@ const BUILD={P:bP,S:bS,R:bR,C:bC,G:bG};
 function doSave(){const x=BUILD[tab]();if(x.err)return say(x.err,0,x.f);commit(x)}
 
 /* ================= ฟอร์ม ================= */
-const fD=()=>`<label>วันที่ <span id="dth" class="dth"></span><input id="d" type="date" required></label>`;
+const fD=()=>`<label><span>วันที่ <span id="dth" class="dth"></span></span><input id="d" type="date" required></label>`;
 const fRef=(t,ph,req)=>`<label>${t}${req?' *':''}<input id="rf" placeholder="${ph}"></label>`;
 const fAm=()=>`<label><span id="aml">จำนวนเงิน (บาท)</span><input id="am" type="number" step="0.01" min="0" inputmode="decimal" style="width:150px"></label>`;
 const fDesc=()=>`<label class="grow">คำอธิบาย<input id="ds" placeholder="ไม่กรอก ระบบใส่ให้"></label>`;
@@ -448,8 +521,10 @@ function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=
 
 /* ================= เมนูและการแสดงผล ================= */
 const NAV=[['ภาพรวม',[['H','หน้าหลัก'],['A','ผังบัญชี'],['X','ตารางรายการค้า']]],['สมุดรายวัน 5 เล่ม',[['P','สมุดรายวันซื้อ'],['S','สมุดรายวันขาย'],['R','สมุดรายวันรับเงิน'],['C','สมุดรายวันจ่ายเงิน'],['G','สมุดรายวันทั่วไป']]],['รายงาน',[['L','บัญชีแยกประเภททั่วไป'],['U','บัญชีแยกประเภทย่อย'],['T','งบทดลอง']]]];
+const NI={H:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,A:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>`,X:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>`,L:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h6"/></svg>`,U:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-3.5-5.4"/></svg>`,T:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>`,P:'สซ',S:'สข',R:'สร',C:'สจ',G:'สท'};
+const ALERT='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="vh">(ไม่สมดุล)</span>';
 function render(){const t=tbTot(null);
- $('nav').innerHTML=`<select class="navsel" aria-label="ไปที่หน้า" onchange="go(this.value)">${NAV.map(([g,it])=>`<optgroup label="${g}">${it.map(([k,n])=>`<option value="${k}"${k===tab?' selected':''}>${n}${k==='T'&&t.D!==t.C?' ⚠':''}</option>`).join('')}</optgroup>`).join('')}</select>`+NAV.map(([g,it])=>`<div class="grp"><span>${g}</span><div>${it.map(([k,n])=>`<button class="nv${k===tab?' cur':''}"${k===tab?' aria-current="page"':''} onclick="go('${k}')">${n}${k==='T'&&t.D!==t.C?' ⚠':''}</button>`).join('')}</div></div>`).join('');
+ $('nav').innerHTML=`<select class="navsel" aria-label="ไปที่หน้า" onchange="go(this.value)">${NAV.map(([g,it])=>`<optgroup label="${g}">${it.map(([k,n])=>`<option value="${k}"${k===tab?' selected':''}>${n}${k==='T'&&t.D!==t.C?' – ไม่สมดุล':''}</option>`).join('')}</optgroup>`).join('')}</select>`+NAV.map(([g,it])=>`<div class="grp"><span>${g}</span><div>${it.map(([k,n])=>`<button class="nv${k===tab?' cur':''}"${k===tab?' aria-current="page"':''} onclick="go('${k}')"><span class="ni" aria-hidden="true">${NI[k]}</span><span class="nl">${n}${k==='T'&&t.D!==t.C?ALERT:''}</span></button>`).join('')}</div></div>`).join('');
  let h;if(J[tab])h=jPage(tab);else if(tab==='A')h=chart();else if(tab==='X')h=txTable();else if(tab==='L')h=ledger();else if(tab==='U')h=subl();else if(tab==='T')h=tb();else h=home();
  $('main').innerHTML=h;labelTables();
  if(J[tab]){$('d').value=lastD||(E.length?[...E].sort(cmp).pop().d:'2026-12-01');const e=edit&&E.find(x=>x.id===edit);if(e)fill(e);tgl();renderG();pv()}
@@ -458,7 +533,7 @@ function render(){const t=tbTot(null);
 function labelTables(){document.querySelectorAll('#main table.rt:not(.book)').forEach(t=>{let hd=null;
  [...t.rows].forEach(r=>{if(r.querySelector('th')){if(!hd){hd=[...r.cells].map(c=>[...c.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '));r.classList.add('hd')}return}
   let col=0;[...r.cells].forEach(c=>{if(c.colSpan>1)c.classList.add('lbl');else c.dataset.label=hd?(hd[col]||''):'';col+=c.colSpan})})})}
-function go(k){if(edit&&k!==tab)edit=null;if(k==='G'&&tab!=='G')gL=blankG();tab=k;if(k==='H')wq=WZ[wq]?wq:'q1';render();say('');window.scrollTo({top:0});const h=$('main').querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}else $('main').focus({preventScroll:true})}
+function go(k){if(edit&&k!==tab)edit=null;if(k==='G'&&tab!=='G')gL=blankG();tab=k;if(k==='H')wq=WZ[wq]?wq:'q1';render();say('');{const pt=document.querySelector('.panel').getBoundingClientRect().top+scrollY-8;if(scrollY>pt)window.scrollTo({top:pt})}const h=$('main').querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}else $('main').focus({preventScroll:true})}
 function del(id){const e=E.find(x=>x.id===id);if(!e)return;snap();E=E.filter(x=>x.id!==id);if(edit===id){edit=null;gL=blankG()}persist();render();say(`ลบรายการวันที่ ${dtL(e.d)} – ${esc(e.desc)} แล้ว`+UNDO,1);focusForm()}
 function undo(){if(!E.length)return say('ไม่มีรายการให้ลบ',0);const m=Math.max(...E.map(e=>e.id)),e=E.find(x=>x.id===m);snap();E=E.filter(x=>x.id!==m);if(edit===m)edit=null;persist();render();say(`ลบรายการที่บันทึกล่าสุด “${esc(e.desc)}” แล้ว`+UNDO,1)}
 function clr(){if(!E.length)return say('ไม่มีข้อมูลให้ล้าง',0);if(!confirm('ล้างรายการทั้งหมด? (กดเลิกทำได้ทันทีหลังล้าง)'))return;snap();E=[];nid=1;edit=null;persist();render();say('ล้างข้อมูลแล้ว'+UNDO,1)}
