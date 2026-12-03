@@ -64,6 +64,14 @@ details.more>summary:hover,details.howto>summary:hover{color:var(--fg)}details.m
 .menu{position:absolute;z-index:20;top:110%;left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 .menu button,.menu .btn{text-align:left;border-color:transparent}.menu .danger{color:var(--bad)}
 .gt td{border-bottom:none;padding:4px}.gt select{max-width:260px}
+.welcome h2{margin-top:0}.welcome>.sub{max-width:62ch}
+.flow{list-style:none;margin:var(--s5) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s5);counter-reset:st}
+.flow li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;column-gap:var(--s3);row-gap:2px;align-items:start}
+.flow li::before{content:counter(st);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--acbg);color:var(--acink);font-weight:700;font-size:var(--t-label);display:grid;place-items:center}
+.flow b{font-weight:600;line-height:1.4}.flow span{color:var(--mut);font-size:var(--t-label);line-height:1.5}
+@media(max-width:699px){.flow{grid-template-columns:1fr}}
+.empty p{margin:0 0 var(--s3)}.empty .row{margin:0}
+.next{display:inline-flex;flex-wrap:wrap;gap:var(--s2);margin-left:var(--s2);vertical-align:middle}.next button{font-size:var(--t-label);font-weight:600;padding:2px var(--s3)}
 ol.steps{margin:var(--s2) 0 0;padding-left:var(--s5);color:var(--mut);font-size:var(--t-label);line-height:1.6;max-width:70ch}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000;font-size:12px}.sc,.card{border:none}th{background:#eee}.app{display:block}.side{position:static;height:auto;background:none;border:0;padding:0 0 var(--s3)}.main{padding:0}.mw{max-width:none}}
 </style></head><body><a class="skip" href="#main">ข้ามไปที่เนื้อหา</a><div class="app">
@@ -159,7 +167,7 @@ function validate(x){if(!validDate(x.d))return'กรุณาเลือกว
  return''}
 function commit(x){if(edit)x.id=edit;const err=validate(x);if(err)return say(err,0);let m;
  if(edit){const i=E.findIndex(o=>o.id===edit);E[i]=x;edit=null;m='แก้ไขรายการเรียบร้อย – ระบบปรับบัญชีแยกประเภท บัญชีย่อย และงบทดลองให้อัตโนมัติ'}
- else{x.id=nid++;E.push(x);m='บันทึกรายการเรียบร้อย และผ่านรายการไปบัญชีแยกประเภททั่วไปและบัญชีย่อยอัตโนมัติ'}
+ else{x.id=nid++;E.push(x);m='บันทึกรายการเรียบร้อย และผ่านรายการไปบัญชีแยกประเภททั่วไปและบัญชีย่อยอัตโนมัติ'+(E.length===1?NEXT:'')}
  lastD=x.d;per=ym(x.d);if(tab==='G')gL=blankG();persist();render();say(m,1)}
 
 /* ================= สร้างรายการจากฟอร์ม ================= */
@@ -243,7 +251,9 @@ function cancelEdit(){edit=null;gL=blankG();render();say('ยกเลิกก�
 
 /* ================= สมุดรายวัน ================= */
 const inPer=j=>{const p=curPer();return E.filter(e=>e.j===j&&(!p||ym(e.d)===p)).sort(cmp)};
-const empty=n=>`<tr><td colspan="${n}" style="color:var(--mut)">ยังไม่มีรายการในเดือนนี้</td></tr>`;
+const empty=n=>`<tr><td colspan="${n}" style="color:var(--mut);white-space:normal">${E.length?'ยังไม่มีรายการในเดือนนี้ – กรอกฟอร์มด้านบนเพื่อบันทึก':'ยังไม่มีรายการ – กรอกฟอร์มด้านบนเพื่อบันทึกรายการแรก หรือกด “โหลดตัวอย่าง” เพื่อดูตัวอย่างครบทุกเล่ม'}</td></tr>`;
+const NEXT=`<span class="next"><button onclick="go('L')">ดูบัญชีแยกประเภท</button><button onclick="go('T')">ดูงบทดลอง</button></span>`;
+const emptyBlock=t=>`<div class="card empty"><p>${t}</p><div class="row"><button class="p" onclick="loadSample()">โหลดตัวอย่าง (18 รายการ)</button><button onclick="go('H')">เริ่มบันทึกเอง</button></div></div>`;
 const act=e=>`<td class="noprint act"><button class="e" onclick="ed(${e.id})">แก้ไข</button> <button class="x" onclick="del(${e.id})">ลบ</button></td>`;
 function simpleTable(j){const es=inPer(j),ca=COLS[j].dr[0],cb=COLS[j].cr[0];let T=0;
  let h=`<tr><th>วันที่</th><th>เลขที่ใบ${j==='P'?'กำกับสินค้า':'ส่งของ'}</th><th>ชื่อ${j==='P'?'เจ้าหนี้':'ลูกหนี้'}</th><th>หน้าบัญชี</th><th class="n">จำนวนเงิน</th><th class="noprint"></th></tr>`;
@@ -291,17 +301,17 @@ function ledgerTable(title,rows){let r=0,h=`<tr><th>วันที่</th><th>�
 function gm(m){gmode=m;render()}
 function ledger(){const u=upto(),ks=Object.keys(A).filter(a=>lines(u).some(l=>l.a===a));
  const seg=`<div class="row noprint"><button class="${gmode==='day'?'on':''}" onclick="gm('day')">ผ่านทุกรายการ (รายวัน)</button><button class="${gmode==='month'?'ช่องเฉพาะของสมุดซื้อ ขาย รับเงิน จ่ายเงิน ผ่านเป็นยอดรวมวันสิ้นเดือน ส่วนช่องอื่นๆ และสมุดทั่วไปผ่านทีละรายการ ยอดปลายงวดเท่ากับแบบรายวัน':''}" onclick="gm('month')">ผ่านยอดรวมสิ้นเดือน (ตามหลักสมุดรายวันเฉพาะ)</button></div><p class="sub">${gmode==='month'?'ช่องเฉพาะของสมุดรายวันซื้อ ขาย รับเงิน จ่ายเงิน ผ่านเป็นยอดรวมครั้งเดียวในวันสิ้นเดือน ส่วนช่องบัญชีอื่นๆ และสมุดรายวันทั่วไปผ่านทีละรายการ — ยอดคงเหลือปลายงวดเท่ากับแบบรายวันทุกบัญชี':'ทุกบรรทัดในสมุดรายวันผ่านไปบัญชีแยกประเภททั่วไปทันทีที่บันทึก'}</p>`;
- return'<h2>บัญชีแยกประเภททั่วไป</h2>'+perBar('ยอดสะสมถึงสิ้นเดือน')+seg+(ks.length?ks.map(a=>ledgerTable(`${A[a][0]} — เลขที่ ${a}`,glRows(a,u))).join(''):'<p class="sub">ยังไม่มีรายการ กดโหลดตัวอย่างหรือบันทึกรายการ</p>')}
+ return'<h2>บัญชีแยกประเภททั่วไป</h2>'+perBar('ยอดสะสมถึงสิ้นเดือน')+seg+(ks.length?ks.map(a=>ledgerTable(`${A[a][0]} — เลขที่ ${a}`,glRows(a,u))).join(''):emptyBlock('บัญชีแยกประเภทแต่ละบัญชีจะแสดงที่นี่ทันทีที่บันทึกรายการแรก ระบบผ่านรายการจากสมุดรายวันให้อัตโนมัติ'))}
 function subRows(a,s,u){return lines(u).filter(l=>l.a===a&&l.s===s).sort((x,y)=>cmp(x.e,y.e)).map(l=>({d:l.e.d,desc:l.e.desc,ref:J[l.e.j][1],dr:l.dr||0,cr:l.cr||0}))}
 function subOk(a,u){const sum=r2(subsOf(a).reduce((x,k)=>x+bal(a,k,u),0)),c=bal(a,null,u);return{sum,c,ok:sum===c}}
-function subl(){const u=upto();let h=perBar('ยอดสะสมถึงสิ้นเดือน');[['102','ลูกหนี้การค้า'],['201','เจ้าหนี้การค้า']].forEach(([a,t])=>{const ks=subsOf(a),act=ks.filter(k=>lines(u).some(l=>l.s===k));
+function subl(){if(!E.length)return'<h2>บัญชีแยกประเภทย่อย</h2>'+emptyBlock('บัญชีย่อยของลูกหนี้และเจ้าหนี้แต่ละราย จะแสดงที่นี่เมื่อมีการซื้อหรือขายเป็นเงินเชื่อ พร้อมตรวจว่ายอดรวมตรงกับบัญชีคุม');const u=upto();let h=perBar('ยอดสะสมถึงสิ้นเดือน');[['102','ลูกหนี้การค้า'],['201','เจ้าหนี้การค้า']].forEach(([a,t])=>{const ks=subsOf(a),act=ks.filter(k=>lines(u).some(l=>l.s===k));
  h+=`<h2>บัญชีแยกประเภทย่อย${t}</h2>`+(act.length?act.map(k=>ledgerTable(`${S[k][0]} — ${k}`,subRows(a,k,u))).join(''):'<p class="sub">ยังไม่มีรายการ</p>');
  const x=subOk(a,u);h+=`<div class="sc"><table><tr><th>รหัส</th><th>ชื่อ${t.replace('การค้า','')}</th><th class="n">ยอดคงค้าง</th></tr>`+ks.map(k=>`<tr><td>${k}</td><td>${esc(S[k][0])}</td><td class="n">${fmt(Math.abs(bal(a,k,u)))}</td></tr>`).join('')+`<tr class="t"><td colspan="2">รวมบัญชีย่อย</td><td class="n">${fmt(Math.abs(x.sum))}</td></tr></table></div>`;
  h+=`<div class="msg ${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'} ยอดรวมบัญชีย่อย ${fmt(Math.abs(x.sum))} ${x.ok?'ตรงกับ':'ไม่ตรงกับ'}บัญชีคุม ${a} ${A[a][0]} (${fmt(Math.abs(x.c))})</div>`});return h}
 
 /* ================= งบทดลอง ================= */
 function tbTot(u){let D=0,C=0;Object.keys(A).forEach(a=>{const b=bal(a,null,u);if(b>0)D+=b;else C-=b});return{D:r2(D),C:r2(C)}}
-function tb(){const u=upto();let h=`<tr><th>ชื่อบัญชี</th><th>เลขที่บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th></tr>`;
+function tb(){if(!E.length)return'<h2>งบทดลอง</h2>'+emptyBlock('งบทดลองจะแสดงที่นี่เมื่อมีรายการ ระบบดึงยอดคงเหลือจากบัญชีแยกประเภท และเตือนทันทีถ้ายอดเดบิตไม่เท่ากับเครดิต');const u=upto();let h=`<tr><th>ชื่อบัญชี</th><th>เลขที่บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th></tr>`;
  Object.keys(A).forEach(a=>{if(!lines(u).some(l=>l.a===a))return;const b=bal(a,null,u);h+=`<tr><td>${esc(A[a][0])}</td><td>${a}</td><td class="n">${b>0?fmt(b):''}</td><td class="n">${b<0?fmt(-b):''}</td></tr>`});
  const{D,C}=tbTot(u),ok=D===C,ar=subOk('102',u),ap=subOk('201',u);
  h+=`<tr class="t"><td colspan="2">รวม</td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td></tr>`;
@@ -326,7 +336,11 @@ const WZ={q1:['รายการนี้มีการรับหรือ�
  q2:['เป็นรายการแบบไหน?',[['ซื้อสินค้ามาเพื่อขาย เป็นเงินเชื่อ','P'],['ขายสินค้าเป็นเงินเชื่อ','S'],['อื่นๆ เช่น ส่งคืน/รับคืนสินค้า ซื้ออุปกรณ์เป็นเงินเชื่อ','G']]]};
 function wizard(){if(WZ[wq])return`<b>${WZ[wq][0]}</b><div class="row">${WZ[wq][1].map(([t,v])=>`<button onclick="wq='${v}';render()">${t}</button>`).join('')}${wq!=='q1'?`<button onclick="wq='q1';render()">← ย้อนกลับ</button>`:''}</div>`;
  return`<div class="msg ok" style="margin-top:0">ลงใน <b>${J[wq][0]} (${J[wq][1]})</b> — ${WHY[wq]}</div><div class="row"><button class="p" onclick="go('${wq}')">ไปบันทึกใน${J[wq][0]}</button><button onclick="wq='q1';render()">ถามใหม่</button></div>`}
-function home(){const t=tbTot(null),ok=t.D===t.C,has=E.length>0,miss=Object.keys(J).filter(j=>!E.some(e=>e.j===j)),so=subOk('102',null).ok&&subOk('201',null).ok,an=anomalies();
+function welcome(){return`<div class="card welcome"><h2>เริ่มต้นใช้งาน</h2><p class="sub">ระบบนี้บันทึกรายการค้าของร้านพาดพุงลงสมุดรายวัน 5 เล่ม แล้วผ่านรายการไปบัญชีแยกประเภทและงบทดลองให้อัตโนมัติ</p>
+ <ol class="flow"><li><b>บันทึกรายการค้า</b><span>เลือกสมุดให้ตรงประเภท: ซื้อ ขาย รับเงิน จ่ายเงิน หรือทั่วไป</span></li><li><b>ผ่านรายการอัตโนมัติ</b><span>ระบบลงบัญชีแยกประเภททั่วไป และบัญชีย่อยลูกหนี้/เจ้าหนี้ให้ทันที</span></li><li><b>ตรวจงบทดลอง</b><span>ระบบเตือนทันทีถ้ายอดเดบิตไม่เท่ากับเครดิต</span></li></ol>
+ <div class="row"><button class="p" onclick="loadSample()">โหลดตัวอย่าง (18 รายการ)</button><span class="sub" style="margin:0">เห็นทั้งระบบทำงานในคลิกเดียว ล้างทิ้งได้ทุกเมื่อจากเมนูเครื่องมือ</span></div></div>
+ <h2>หรือเริ่มบันทึกรายการเอง</h2><div class="card">${wizard()}</div>`}
+function home(){if(!E.length)return welcome();const t=tbTot(null),ok=t.D===t.C,has=E.length>0,miss=Object.keys(J).filter(j=>!E.some(e=>e.j===j)),so=subOk('102',null).ok&&subOk('201',null).ok,an=anomalies();
  const li=(st,txt)=>`<li><span class="mk ${st}">${st==='ok'?'✓':st==='bad'?'✗':'–'}</span><span>${txt}</span></li>`;
  return`<h2>สถานะงาน</h2><div class="card"><ul class="checks">
  ${li(E.length>=15?'ok':has?'bad':'neu',`รายการค้า ${E.length} รายการ <span class="sub">(งานกำหนดอย่างน้อย 15)</span>`)}
@@ -358,7 +372,7 @@ function delCust(t,k){if(used(k))return say('บัญชีนี้มีร�
 
 /* ================= ตารางรายการค้า ================= */
 function txTable(){const es=[...E].sort(cmp);
- if(!es.length)return'<h2>ตารางรายการค้า</h2><p class="sub">ยังไม่มีรายการ กด “โหลดตัวอย่าง” หรือบันทึกรายการในสมุดรายวันแต่ละเล่ม</p>';
+ if(!es.length)return'<h2>ตารางรายการค้า</h2>'+emptyBlock('รายการค้าทุกรายการจะรวมอยู่ที่นี่ พร้อมการบันทึกบัญชีและเหตุผลที่เลือกสมุดแต่ละเล่ม ส่งออกเป็นไฟล์ Excel ได้');
  const cnt=Object.keys(J).map(j=>`${J[j][1]} ${E.filter(e=>e.j===j).length} รายการ`).join(' · ');
  let h=`<tr><th>#</th><th>วันที่</th><th>รายการค้า</th><th>สมุด</th><th>การบันทึกบัญชี</th><th class="n">จำนวนเงิน</th><th>เหตุผลที่บันทึกในสมุดเล่มนี้</th><th class="noprint"></th></tr>`;
  es.forEach((e,i)=>{const je=e.L.filter(l=>l.dr).map(l=>`Dr ${esc(nm(l.a,l.s))} ${fmt(l.dr)}`).concat(e.L.filter(l=>l.cr).map(l=>`&nbsp;&nbsp;&nbsp;Cr ${esc(nm(l.a,l.s))} ${fmt(l.cr)}`)).join('<br>');
@@ -414,7 +428,7 @@ function loadSample(){if(E.length&&!confirm('โหลดตัวอย่า�
  s(22,'S-003','1023',18000);
  r(25,'รับชำระหนี้ – ร้านก๊อปปี้เซ็นเตอร์','102',12000,'1022');
  c(28,'ถอนใช้ส่วนตัว','302',3000,'','เจ้าของถอนเงินสดไปใช้ส่วนตัว มีการจ่ายเงินสด → สมุดรายวันจ่ายเงิน');
- lastD='';per='2026-12';persist();tab='X';render();say('โหลดตัวอย่าง 18 รายการแล้ว – ดูงบทดลองที่แท็บ “งบทดลอง” (เดบิต = เครดิต = 335,000.00)',1)}
+ lastD='';per='2026-12';persist();tab='X';render();say('โหลดตัวอย่าง 18 รายการแล้ว ระบบผ่านรายการไปบัญชีแยกประเภทให้แล้ว และงบทดลองสมดุล (เดบิต = เครดิต = 335,000.00)'+NEXT,1)}
 
 restore();render();
 </script></body></html>
