@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ระบบสมุดรายวันเฉพาะ ร้านพาดพุง</title>
+<title>phadphungza007 · ระบบสมุดรายวันเฉพาะ ร้านพาดพุง</title>
+<meta name="application-name" content="phadphungza007">
+<meta name="apple-mobile-web-app-title" content="phadphungza007">
+<meta property="og:title" content="phadphungza007 · ระบบสมุดรายวันเฉพาะ ร้านพาดพุง">
+<meta name="description" content="ระบบบัญชีสมุดรายวันเฉพาะ ร้านพาดพุง (งาน AC101) บันทึกสมุดรายวัน 5 เล่ม ผ่านรายการไปบัญชีแยกประเภทและงบทดลองอัตโนมัติ">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf8f3;--fg:#2b2622;--mut:#6f655c;--acink:#a3471f;--card:#fff;--line:#e5ddd2;--ac:#b4532a;--acbg:#fbeee6;--ok:#1f7a4d;--bad:#c0392b;--warn:#8a5c00;--okbg:#e6f4ec;--badbg:#fbe8e5;--warnbg:#fff4d6;--th:#f4eee6;--acfg:#fff;--side:#f3ede4;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--t-meta:13px;--t-label:14px;--t-body:16px;--t-h2:19px;--t-brand:18px;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1917;--fg:#f1ebe4;--mut:#a89d92;--card:#272320;--line:#3b3530;--ac:#e8845a;--acbg:#3a2a21;--ok:#5fd09a;--bad:#ff8a7a;--warn:#f0c560;--okbg:#18301f;--badbg:#3a1f1b;--warnbg:#3a3018;--th:#2f2a26;--acfg:#1c1917;--side:#221e1b;--acink:#e8845a;color-scheme:dark}}
+@media(prefers-color-scheme:dark){::selection{background:#5a3a28}:root{--bg:#1c1917;--fg:#f1ebe4;--mut:#a89d92;--card:#272320;--line:#3b3530;--ac:#e8845a;--acbg:#3a2a21;--ok:#5fd09a;--bad:#ff8a7a;--warn:#f0c560;--okbg:#18301f;--badbg:#3a1f1b;--warnbg:#3a3018;--th:#2f2a26;--acfg:#1c1917;--side:#221e1b;--acink:#f2a07c;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:var(--t-body);line-height:1.6;-webkit-text-size-adjust:100%}
 h1,h2{line-height:1.35}h2{text-wrap:balance}
@@ -24,7 +28,14 @@ h1,h2{line-height:1.35}h2{text-wrap:balance}
 h2{font-size:var(--t-h2);margin:var(--s6) 0 var(--s3)}
 .sub{color:var(--mut);font-size:var(--t-label);line-height:1.5;margin:var(--s1) 0 var(--s3)}
 button,select,input,.btn{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
-button,.btn{cursor:pointer;display:inline-block}button:hover,.btn:hover{border-color:var(--ac)}
+button,.btn{cursor:pointer;display:inline-block;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+button:hover,.btn:hover{border-color:var(--ac)}button:active,.btn:active{background:var(--th)}
+button.p:hover,button.on:hover{background:var(--acink);border-color:var(--acink)}button.p:active,button.on:active{background:var(--acink)}
+:focus-visible{outline:2px solid var(--acink);outline-offset:2px}input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--acink)}
+::selection{background:var(--acbg);color:var(--fg)}html{accent-color:var(--ac);caret-color:var(--acink)}
+.side{scrollbar-width:thin;scrollbar-color:var(--line) transparent}input[type=number]{font-variant-numeric:tabular-nums}
+.ic{flex:0 0 auto;vertical-align:-3px}.menu button,.menu .btn{display:flex;align-items:center;gap:var(--s2)}.tools summary{display:inline-flex;align-items:center;gap:var(--s1)}
+.tools[open] summary .ic{transform:rotate(180deg)}.tbw{max-width:760px;margin:0 auto}
 button.on,button.p{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
 button.x,button.e{padding:2px 8px;font-size:var(--t-meta)}button.x{color:var(--bad)}button.e{color:var(--ac)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0;align-items:center}
@@ -38,7 +49,7 @@ table{border-collapse:collapse;width:100%;font-size:var(--t-label);line-height:1
 th,td{border-bottom:1px solid var(--line);padding:var(--s2);text-align:left;white-space:nowrap;vertical-align:top}
 th:first-child,td:first-child{padding-left:var(--s3)}th:last-child,td:last-child{padding-right:var(--s3)}
 th{color:var(--mut);font-weight:600;font-size:var(--t-meta);background:var(--th)}th .ths{display:block;font-weight:400}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-td.wr{white-space:normal;min-width:150px}td.act{white-space:nowrap;text-align:right}
+td.wr{white-space:normal;min-width:150px}td.blk{white-space:normal;min-width:240px}td.act{white-space:nowrap;text-align:right}
 tr.t td{font-weight:700;border-top:2px solid var(--fg)}
 tr.ref td{color:var(--mut);font-size:var(--t-meta);border-bottom:none}
 .msg{padding:var(--s2) var(--s3);border-radius:8px;margin:var(--s2) 0;font-weight:600}
@@ -107,14 +118,14 @@ ol.steps{margin:var(--s2) 0 0;padding-left:var(--s5);color:var(--mut);font-size:
 </aside>
 <main class="main"><div class="mw">
 <div class="bar noprint"><button class="p" onclick="loadSample()">โหลดตัวอย่าง (18 รายการ)</button>
-<details class="tools"><summary>เครื่องมือ ▾</summary><div class="menu">
-<button onclick="undo()">↶ ลบรายการล่าสุด</button>
-<button onclick="forceBad()">⚠ ทดสอบแจ้งเตือนงบทดลอง</button>
-<button onclick="csv()">⬇ ส่งออกตารางรายการค้า (เปิดใน Excel)</button>
-<button onclick="backup()">⬇ สำรองข้อมูล (ดาวน์โหลดไฟล์)</button>
-<label class="btn">⬆ นำเข้าข้อมูลสำรอง<input type="file" accept=".json,application/json" hidden onchange="imp(this.files[0]);this.value=''"></label>
-<button onclick="window.print()">🖨 พิมพ์ / บันทึก PDF หน้านี้</button>
-<button class="danger" onclick="clr()">✕ ล้างข้อมูลทั้งหมด</button>
+<details class="tools"><summary>เครื่องมือ <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="menu">
+<button onclick="undo()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/></svg>ลบรายการล่าสุด</button>
+<button onclick="forceBad()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>ทดสอบแจ้งเตือนงบทดลอง</button>
+<button onclick="csv()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ส่งออกตารางรายการค้า (เปิดใน Excel)</button>
+<button onclick="backup()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>สำรองข้อมูล (ดาวน์โหลดไฟล์)</button>
+<label class="btn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>นำเข้าข้อมูลสำรอง<input type="file" accept=".json,application/json" hidden onchange="imp(this.files[0]);this.value=''"></label>
+<button onclick="window.print()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>พิมพ์ / บันทึก PDF หน้านี้</button>
+<button class="danger" onclick="clr()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>ล้างข้อมูลทั้งหมด</button>
 </div></details><span class="hintline">กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า</span></div>
 <div id="msg" role="status"></div><div id="main" tabindex="-1"></div>
 <p class="sub foot">กิจการซื้อมาขายไป (เครื่องเขียนและอุปกรณ์การเรียน) · ไม่มี VAT · ระบบสินค้าคงเหลือแบบสิ้นงวด · ข้อมูลสมมติเพื่อการศึกษา · AC101 การบัญชีเบื้องต้น</p>
@@ -306,7 +317,7 @@ function genTable(){const es=inPer('G');let D=0,C=0;
 function jPage(j){const e=edit&&E.find(x=>x.id===edit),p=curPer();
  return`<div class="card noprint${e?' editing':''}" id="fm">${e?`<div class="msg warn" style="margin-top:0">✎ กำลังแก้ไขรายการวันที่ ${dtL(e.d)} – ${esc(e.desc)}</div>`:`<p class="sub" style="margin-top:0"><b>${J[j][0]} ใช้บันทึก:</b> ${USE[j]}</p>`}
  <form onsubmit="doSave();return false" oninput="pv()" onchange="tgl();pv()"><div class="f">${FORMS[j]()}</div>${j==='G'?'<div class="sc" id="gl" style="margin-top:10px"></div>':''}<div id="pv"></div>
- <div class="row"><button class="p" type="submit">${e?'บันทึกการแก้ไข':'บันทึกรายการ'}</button>${e?'<button type="button" onclick="cancelEdit()">ยกเลิกการแก้ไข</button>':''}</div></form><div id="fmsg"></div></div>`+
+ <div class="row"><button class="p" type="submit">${e?'บันทึกการแก้ไข':'บันทึกรายการ'}</button>${e?'<button type="button" onclick="cancelEdit()">ยกเลิกการแก้ไข</button>':''}</div></form><div id="fmsg" role="status"></div></div>`+
  perBar('แสดงรายการของเดือน')+`<h2>${J[j][0]} (${J[j][1]})${p?' ประจำเดือน'+pName(p):''}</h2>`+(j==='P'||j==='S'?simpleTable(j):j==='G'?genTable():multiTable(j))}
 function perBar(t){const ms=months();if(ms.length<2)return'';const p=curPer();
  return`<div class="row noprint"><label class="sub" style="margin:0">${t} <select onchange="per=this.value;render()">${ms.map(m=>`<option value="${m}"${m===p?' selected':''}>${pName(m)}</option>`).join('')}</select></label></div>`}
@@ -341,11 +352,11 @@ function tb(){if(!E.length)return'<h2>งบทดลอง</h2>'+emptyBlock('�
  const{D,C}=tbTot(u),ok=D===C,ar=subOk('102',u),ap=subOk('201',u);
  h+=`<tr class="t"><td>รวม</td><td class="num"></td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td></tr>`;
  const badE=E.filter(e=>(!u||e.d<=u)&&chk(e.L));
- return perBar('ณ สิ้นเดือน')+`<h2 style="text-align:center">ร้านพาดพุง<br>งบทดลอง<br>ณ วันที่ ${u?dtL(u):'–'}</h2><div class="msg ${ok?'ok':'bad'}">${ok?'✓ งบทดลองสมดุล: ยอดเดบิตเท่ากับยอดเครดิต':'⚠ แจ้งเตือน: ยอดเดบิต ('+fmt(D)+') ไม่เท่ากับยอดเครดิต ('+fmt(C)+') ผลต่าง '+fmt(Math.abs(D-C))}</div>
+ return perBar('ณ สิ้นเดือน')+`<div class="tbw"><h2 style="text-align:center">ร้านพาดพุง<br>งบทดลอง<br>ณ วันที่ ${u?dtL(u):'–'}</h2><div class="msg ${ok?'ok':'bad'}">${ok?'✓ งบทดลองสมดุล: ยอดเดบิตเท่ากับยอดเครดิต':'⚠ แจ้งเตือน: ยอดเดบิต ('+fmt(D)+') ไม่เท่ากับยอดเครดิต ('+fmt(C)+') ผลต่าง '+fmt(Math.abs(D-C))}</div>
  ${badE.length?`<div class="card"><b>รายการที่ทำให้งบทดลองไม่สมดุล</b><div class="sc"><table>${badE.map(e=>`<tr><td>${dt(e.d)}</td><td>${J[e.j][1]}</td><td class="wr">${esc(e.desc)}</td><td class="wr" style="color:var(--bad)">${chk(e.L)}</td>${act(e)}</tr>`).join('')}</table></div></div>`:''}
  <div class="sc"><table class="wt">${h}</table></div>
  <div class="msg ${ar.ok&&ap.ok?'ok':'bad'}">${ar.ok?'✓':'✗'} ลูกหนี้รายตัวรวม ${fmt(Math.abs(ar.sum))} ${ar.ok?'=':'≠'} บัญชีคุมลูกหนี้ · ${ap.ok?'✓':'✗'} เจ้าหนี้รายตัวรวม ${fmt(Math.abs(ap.sum))} ${ap.ok?'=':'≠'} บัญชีคุมเจ้าหนี้</div>
- <p class="sub">หมายเหตุ: 103 สินค้าคงเหลือ ยังไม่มียอดก่อนปรับปรุง เพราะใช้ระบบสินค้าคงเหลือแบบสิ้นงวด (Periodic)</p>`}
+ <p class="sub">หมายเหตุ: 103 สินค้าคงเหลือ ยังไม่มียอดก่อนปรับปรุง เพราะใช้ระบบสินค้าคงเหลือแบบสิ้นงวด (Periodic)</p></div>`}
 
 /* ================= ตรวจความผิดปกติ ================= */
 function anomalies(){const out=[],es=[...E].sort(cmp),t=tbTot(null);
@@ -402,7 +413,7 @@ function txTable(){const es=[...E].sort(cmp);
  let h=`<tr><th>#</th><th>วันที่</th><th>รายการค้า</th><th>สมุด</th><th>การบันทึกบัญชี</th><th class="n">จำนวนเงิน</th><th>เหตุผลที่บันทึกในสมุดเล่มนี้</th><th class="noprint"></th></tr>`;
  es.forEach((e,i)=>{const je=e.L.filter(l=>l.dr).map(l=>`Dr ${esc(nm(l.a,l.s))} ${fmt(l.dr)}`).concat(e.L.filter(l=>l.cr).map(l=>`&nbsp;&nbsp;&nbsp;Cr ${esc(nm(l.a,l.s))} ${fmt(l.cr)}`)).join('<br>');
   h+=`<tr><td class="ix">${i+1}</td><td>${dt(e.d)}</td><td class="wr">${esc(e.desc)}${e.ref?' <span class="sub">('+esc(e.ref)+')</span>':''}</td><td>${J[e.j][1]}</td><td class="blk">${je}</td><td class="n">${fmt(sumDr(e))}</td><td class="wr blk">${esc(e.why||WHY[e.j])}</td>${act(e)}</tr>`});
- return`<h2>ตารางรายการค้า (${es.length} รายการ)</h2><div class="row"><span class="sub" style="margin:0">${cnt}</span><button class="noprint" onclick="csv()">⬇ ส่งออกเป็นไฟล์ Excel (CSV)</button></div><div class="sc"><table class="rt">${h}</table></div>`}
+ return`<h2>ตารางรายการค้า (${es.length} รายการ)</h2><div class="row"><span class="sub" style="margin:0">${cnt}</span><button class="noprint" onclick="csv()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>ส่งออกเป็นไฟล์ Excel (CSV)</button></div><div class="sc"><table class="rt">${h}</table></div>`}
 
 /* ================= นำเข้า / ส่งออก ================= */
 function dl(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
