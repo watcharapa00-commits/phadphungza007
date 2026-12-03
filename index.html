@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf8f3;--fg:#2b2622;--mut:#6f655c;--acink:#a3471f;--card:#fff;--line:#e5ddd2;--ac:#b4532a;--acbg:#fbeee6;--ok:#1f7a4d;--bad:#c0392b;--warn:#8a5c00;--okbg:#e6f4ec;--badbg:#fbe8e5;--warnbg:#fff4d6;--th:#f4eee6;--acfg:#fff;--side:#f3ede4;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--t-meta:13px;--t-label:14px;--t-body:16px;--t-h2:19px;--t-brand:18px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--bg:#fbf8f3;--fg:#2b2622;--mut:#6f655c;--acink:#a3471f;--card:#fff;--line:#e5ddd2;--ac:#b4532a;--acbg:#fbeee6;--ok:#1f7a4d;--bad:#c0392b;--warn:#8a5c00;--okbg:#e6f4ec;--badbg:#fbe8e5;--warnbg:#fff4d6;--th:#f4eee6;--acfg:#fff;--side:#f3ede4;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--t-meta:13px;--t-label:14px;--t-body:16px;--t-h2:19px;--t-brand:18px;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1917;--fg:#f1ebe4;--mut:#a89d92;--card:#272320;--line:#3b3530;--ac:#e8845a;--acbg:#3a2a21;--ok:#5fd09a;--bad:#ff8a7a;--warn:#f0c560;--okbg:#18301f;--badbg:#3a1f1b;--warnbg:#3a3018;--th:#2f2a26;--acfg:#1c1917;--side:#221e1b;--acink:#e8845a;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:var(--t-body);line-height:1.6;-webkit-text-size-adjust:100%}
@@ -73,6 +73,31 @@ details.more>summary:hover,details.howto>summary:hover{color:var(--fg)}details.m
 .empty p{margin:0 0 var(--s3)}.empty .row{margin:0}
 .next{display:inline-flex;flex-wrap:wrap;gap:var(--s2);margin-left:var(--s2);vertical-align:middle}.next button{font-size:var(--t-label);font-weight:600;padding:2px var(--s3)}
 ol.steps{margin:var(--s2) 0 0;padding-left:var(--s5);color:var(--mut);font-size:var(--t-label);line-height:1.6;max-width:70ch}
+@media screen and (max-width:1023px){
+ table.rt,table.rt tbody{display:block}table.rt tr.hd{display:none}
+ table.rt tr{display:block;padding:var(--s3);border-bottom:1px solid var(--line)}
+ table.rt td,table.rt td:first-child,table.rt td:last-child{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);border:0;padding:2px 0;white-space:normal;text-align:right;min-width:0}
+ table.rt td::before{content:attr(data-label);flex:0 0 auto;max-width:45%;text-align:left;color:var(--mut);font-size:var(--t-meta)}
+ table.rt td[data-label=""]::before{display:none}table.rt td:empty{display:none}
+ table.rt td.lbl{display:block;text-align:left;font-weight:700}
+ table.rt td.blk,table.rt td.wr{display:block;text-align:left}table.rt td.ix{display:none}table.rt td.blk::before,table.rt td.wr::before{display:block;max-width:none}
+ table.rt td.act{justify-content:flex-end;gap:var(--s2);padding-top:var(--s2)}
+ table.rt.gj tr{padding:2px var(--s3);border-bottom:0}table.rt.gj tr:has(td.lbl){padding-bottom:var(--s3);border-bottom:1px solid var(--line)}table.rt.gj td.lbl{font-weight:400}
+ table.rt tr.t{border-top:2px solid var(--fg)}table.rt tr.t td{border:0}table.rt tr.ref td{font-size:var(--t-meta)}
+ table.wt td{white-space:normal}table.wt th{white-space:normal}
+}
+@media screen and (max-width:759px){
+ .gt,.gt tbody{display:block;width:100%}.gt tr:first-child{display:none}
+ .gt tr{display:grid;grid-template-columns:1fr 1fr auto;gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+ .gt td,.gt td:first-child,.gt td:last-child{padding:0}.gt td:nth-child(1),.gt td:nth-child(2){grid-column:1/-1}.gt td:nth-child(2):has(>span.sub){display:none}
+ .gt select{max-width:none;width:100%}.gt input{width:100%!important}
+ .menu{position:fixed;left:var(--s3);right:var(--s3);top:auto;bottom:max(var(--s3),env(safe-area-inset-bottom,0px));min-width:0;padding:var(--s2);box-shadow:0 -4px 24px rgba(0,0,0,.18)}
+ .menu button,.menu .btn{padding:var(--s3)}
+}
+@media screen and (max-width:400px){.wt .num{display:none}}
+@media (pointer:coarse){button,.btn,select,input,.tools summary{min-height:44px}.nv{min-height:44px}
+ button.x,button.e{min-height:40px;padding:var(--s2) var(--s3)}details.more>summary,details.howto>summary{padding:var(--s2) 0}}
+@media (max-width:1199px) and (max-height:520px){.nav .grp{display:none}.nav .navsel{display:block}}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000;font-size:12px}.sc,.card{border:none}th{background:#eee}.app{display:block}.side{position:static;height:auto;background:none;border:0;padding:0 0 var(--s3)}.main{padding:0}.mw{max-width:none}}
 </style></head><body><a class="skip" href="#main">ข้ามไปที่เนื้อหา</a><div class="app">
 <aside class="side">
@@ -223,8 +248,8 @@ function renderG(){const el=$('gl');if(!el)return;const ac=Object.keys(A).filter
  el.innerHTML=`<table class="gt"><tr><th>บัญชี</th><th>บัญชีย่อย</th><th class="n">เดบิต</th><th class="n">เครดิต</th><th></th></tr>`+gL.map((g,i)=>{const sb=(g.a==='102'||g.a==='201')?subsOf(g.a):[];
   return`<tr><td><select aria-label="บัญชีบรรทัด ${i+1}" onchange="gSet(${i},'a',this.value)"><option value="">– เลือกบัญชี –</option>${opt(ac,k=>k+' '+A[k][0],g.a)}</select></td>
   <td>${sb.length?`<select aria-label="บัญชีย่อยบรรทัด ${i+1}" onchange="gSet(${i},'s',this.value)"><option value="">– เลือก –</option>${opt(sb,k=>S[k][0],g.s)}</select>`:'<span class="sub">–</span>'}</td>
-  <td><input aria-label="เดบิตบรรทัด ${i+1}" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(g.dr)}" oninput="gSet(${i},'dr',this.value,1)" style="width:130px"></td>
-  <td><input aria-label="เครดิตบรรทัด ${i+1}" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(g.cr)}" oninput="gSet(${i},'cr',this.value,1)" style="width:130px"></td>
+  <td><input aria-label="เดบิตบรรทัด ${i+1}" type="number" step="0.01" min="0" inputmode="decimal" placeholder="เดบิต" value="${esc(g.dr)}" oninput="gSet(${i},'dr',this.value,1)" style="width:130px"></td>
+  <td><input aria-label="เครดิตบรรทัด ${i+1}" type="number" step="0.01" min="0" inputmode="decimal" placeholder="เครดิต" value="${esc(g.cr)}" oninput="gSet(${i},'cr',this.value,1)" style="width:130px"></td>
   <td>${gL.length>2?`<button type="button" class="x" onclick="gDel(${i})" title="ลบบรรทัด">✕</button>`:''}</td></tr>`}).join('')+
   `</table><div class="row" style="padding:0 4px"><button type="button" onclick="gAdd()">+ เพิ่มบรรทัด</button><span class="sub">ลองกรอกเดบิตไม่เท่าเครดิตเพื่อทดสอบการแจ้งเตือน</span></div>`}
 function gSet(i,k,v,soft){gL[i][k]=v;if(k==='a')gL[i].s='';if(!soft)renderG();pv()}
@@ -261,23 +286,23 @@ function simpleTable(j){const es=inPer(j),ca=COLS[j].dr[0],cb=COLS[j].cr[0];let 
   h+=`<tr><td>${dt(e.d)}</td><td>${esc(e.ref)}</td><td>${sl.s?esc(S[sl.s][0]):''}</td><td>${sl.s?sl.s+' ✓':''}</td><td class="n">${fmt(v)}</td>${act(e)}</tr>`});
  if(!es.length)h+=empty(6);
  else h+=`<tr class="t"><td colspan="4">รวม ${J[j][0]} (${J[j][1]})</td><td class="n">${fmt(T)}</td><td class="noprint"></td></tr><tr class="ref"><td colspan="4">ผ่านยอดรวมไปบัญชีแยกประเภททั่วไป</td><td class="n">(${ca}) / (${cb})</td><td class="noprint"></td></tr>`;
- return`<div class="sc"><table>${h}</table></div><p class="sub">ยอดรวมผ่านเป็น เดบิต ${ca} ${A[ca][0]} / เครดิต ${cb} ${A[cb][0]} · ✓ = ผ่านไปบัญชีแยกประเภทย่อยรายตัวแล้ว</p>`}
+ return`<div class="sc"><table class="rt">${h}</table></div><p class="sub">ยอดรวมผ่านเป็น เดบิต ${ca} ${A[ca][0]} / เครดิต ${cb} ${A[cb][0]} · ✓ = ผ่านไปบัญชีแยกประเภทย่อยรายตัวแล้ว</p>`}
 function multiTable(j){const cols=CD[j],es=inPer(j),T=cols.map(()=>0),exp=j==='R'?'cr':'dr';let OD=0,OC=0;
  let h=`<tr><th>วันที่</th><th>รายการ</th><th>เลขที่</th><th>หน้าบัญชี</th>${cols.map(c=>`<th class="n">${c[0]}<span class="ths">${c[1]==='dr'?'เดบิต':'เครดิต'}</span></th>`).join('')}<th>บัญชีอื่นๆ<span class="ths">${exp==='cr'?'เครดิต':'เดบิต'}</span></th><th class="n">จำนวนเงิน</th><th class="noprint"></th></tr>`;
  es.forEach(e=>{const used=new Set(),v=cols.map((c,i)=>{let s=0;e.L.forEach((l,k)=>{const x=c[1]==='dr'?l.dr:l.cr;if(l.a===c[2]&&x){s+=x;used.add(k)}});T[i]+=s;return s});
   const oth=e.L.filter((l,k)=>!used.has(k));oth.forEach(l=>{OD+=l.dr||0;OC+=l.cr||0});
   const on=oth.map(l=>l.a+' '+esc(A[l.a][0])+((l.dr?'dr':'cr')!==exp?(l.dr?' (เดบิต)':' (เครดิต)'):'')).join('<br>');
   h+=`<tr><td>${dt(e.d)}</td><td class="wr">${esc(e.desc)}</td><td>${esc(e.ref)}</td><td>${e.L.filter(l=>l.s).map(l=>l.s+' ✓').join('<br>')}</td>${v.map(x=>`<td class="n">${x?fmt(x):''}</td>`).join('')}<td>${on}</td><td class="n">${oth.map(l=>fmt(l.dr||l.cr)).join('<br>')}</td>${act(e)}</tr>`});
- if(!es.length)return`<div class="sc"><table>${h}${empty(cols.length+7)}</table></div>`;
+ if(!es.length)return`<div class="sc"><table class="rt">${h}${empty(cols.length+7)}</table></div>`;
  const dr=r2(cols.reduce((t,c,i)=>t+(c[1]==='dr'?T[i]:0),0)+OD),cr=r2(cols.reduce((t,c,i)=>t+(c[1]==='cr'?T[i]:0),0)+OC),ok=dr===cr;
  h+=`<tr class="t"><td colspan="4">รวม ${J[j][0]} (${J[j][1]})</td>${T.map(x=>`<td class="n">${fmt(x)}</td>`).join('')}<td></td><td class="n">${fmt(r2(OD+OC))}</td><td class="noprint"></td></tr><tr class="ref"><td colspan="4">ผ่านยอดรวมไปบัญชีแยกประเภททั่วไป</td>${cols.map(c=>`<td class="n">(${c[2]})</td>`).join('')}<td></td><td class="n">(✗)</td><td class="noprint"></td></tr>`;
- return`<div class="sc"><table>${h}</table></div><div class="msg ${ok?'ok':'bad'}">${ok?'✓':'✗'} ตรวจยอดรวมช่อง (cross-footing): รวมช่องเดบิต ${fmt(dr)} ${ok?'=':'≠'} รวมช่องเครดิต ${fmt(cr)}</div><p class="sub">ช่องเฉพาะผ่านเป็นยอดรวมสิ้นเดือน (เลขบัญชีในวงเล็บ) · ช่องบัญชีอื่นๆ ผ่านทีละรายการ จึงไม่ผ่านยอดรวม (✗) · ✓ = ผ่านไปบัญชีแยกประเภทย่อยแล้ว</p>`}
+ return`<div class="sc"><table class="rt">${h}</table></div><div class="msg ${ok?'ok':'bad'}">${ok?'✓':'✗'} ตรวจยอดรวมช่อง (cross-footing): รวมช่องเดบิต ${fmt(dr)} ${ok?'=':'≠'} รวมช่องเครดิต ${fmt(cr)}</div><p class="sub">ช่องเฉพาะผ่านเป็นยอดรวมสิ้นเดือน (เลขบัญชีในวงเล็บ) · ช่องบัญชีอื่นๆ ผ่านทีละรายการ จึงไม่ผ่านยอดรวม (✗) · ✓ = ผ่านไปบัญชีแยกประเภทย่อยแล้ว</p>`}
 function genTable(){const es=inPer('G');let D=0,C=0;
  let h=`<tr><th>วัน เดือน ปี</th><th>รายการ / บัญชี</th><th>เลขที่บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th><th class="noprint"></th></tr>`;
  es.forEach(e=>{[...e.L].sort((x,y)=>(y.dr?1:0)-(x.dr?1:0)).forEach((l,k)=>{D+=l.dr||0;C+=l.cr||0;h+=`<tr><td>${k?'':dt(e.d)}</td><td>${l.cr?'&nbsp;&nbsp;&nbsp;&nbsp;':''}${esc(nm(l.a,l.s))}</td><td>${l.a}${l.s?' / '+l.s+' ✓':''}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td>${k?'<td class="noprint"></td>':act(e)}</tr>`});
   h+=`<tr><td></td><td colspan="4" class="sub" style="margin:0">(${esc(e.desc)})${e.ref?' '+esc(e.ref):''}</td><td class="noprint"></td></tr>`});
  if(!es.length)h+=empty(6);else h+=`<tr class="t"><td colspan="3">รวม ${J.G[0]} (${J.G[1]})</td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td><td class="noprint"></td></tr>`;
- return`<div class="sc"><table>${h}</table></div><p class="sub">สมุดรายวันทั่วไปผ่านรายการไปบัญชีแยกประเภททีละบรรทัด</p>`}
+ return`<div class="sc"><table class="rt gj">${h}</table></div><p class="sub">สมุดรายวันทั่วไปผ่านรายการไปบัญชีแยกประเภททีละบรรทัด</p>`}
 function jPage(j){const e=edit&&E.find(x=>x.id===edit),p=curPer();
  return`<div class="card noprint${e?' editing':''}" id="fm">${e?`<div class="msg warn" style="margin-top:0">✎ กำลังแก้ไขรายการวันที่ ${dtL(e.d)} – ${esc(e.desc)}</div>`:`<p class="sub" style="margin-top:0"><b>${J[j][0]} ใช้บันทึก:</b> ${USE[j]}</p>`}
  <form onsubmit="doSave();return false" oninput="pv()" onchange="tgl();pv()"><div class="f">${FORMS[j]()}</div>${j==='G'?'<div class="sc" id="gl" style="margin-top:10px"></div>':''}<div id="pv"></div>
@@ -297,7 +322,7 @@ function glRows(a,u){const out=[],agg={};
 function ledgerTable(title,rows){let r=0,h=`<tr><th>วันที่</th><th>รายการ</th><th>หน้าบัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th><th class="n">คงเหลือ</th></tr>`;
  rows.forEach(x=>{r=r2(r+x.dr-x.cr);h+=`<tr><td>${dt(x.d)}</td><td>${esc(x.desc)}</td><td>${x.ref}</td><td class="n">${x.dr?fmt(x.dr):''}</td><td class="n">${x.cr?fmt(x.cr):''}</td><td class="n">${fmt(Math.abs(r))} ${r>0?'Dr':r<0?'Cr':''}</td></tr>`});
  if(!rows.length)h+=`<tr><td colspan="6" style="color:var(--mut)">ยังไม่มีรายการ</td></tr>`;
- return`<div class="card"><b>${esc(title)}</b><div class="sc"><table>${h}</table></div></div>`}
+ return`<div class="card"><b>${esc(title)}</b><div class="sc"><table class="rt">${h}</table></div></div>`}
 function gm(m){gmode=m;render()}
 function ledger(){const u=upto(),ks=Object.keys(A).filter(a=>lines(u).some(l=>l.a===a));
  const seg=`<div class="row noprint"><button class="${gmode==='day'?'on':''}" onclick="gm('day')">ผ่านทุกรายการ (รายวัน)</button><button class="${gmode==='month'?'ช่องเฉพาะของสมุดซื้อ ขาย รับเงิน จ่ายเงิน ผ่านเป็นยอดรวมวันสิ้นเดือน ส่วนช่องอื่นๆ และสมุดทั่วไปผ่านทีละรายการ ยอดปลายงวดเท่ากับแบบรายวัน':''}" onclick="gm('month')">ผ่านยอดรวมสิ้นเดือน (ตามหลักสมุดรายวันเฉพาะ)</button></div><p class="sub">${gmode==='month'?'ช่องเฉพาะของสมุดรายวันซื้อ ขาย รับเงิน จ่ายเงิน ผ่านเป็นยอดรวมครั้งเดียวในวันสิ้นเดือน ส่วนช่องบัญชีอื่นๆ และสมุดรายวันทั่วไปผ่านทีละรายการ — ยอดคงเหลือปลายงวดเท่ากับแบบรายวันทุกบัญชี':'ทุกบรรทัดในสมุดรายวันผ่านไปบัญชีแยกประเภททั่วไปทันทีที่บันทึก'}</p>`;
@@ -306,19 +331,19 @@ function subRows(a,s,u){return lines(u).filter(l=>l.a===a&&l.s===s).sort((x,y)=>
 function subOk(a,u){const sum=r2(subsOf(a).reduce((x,k)=>x+bal(a,k,u),0)),c=bal(a,null,u);return{sum,c,ok:sum===c}}
 function subl(){if(!E.length)return'<h2>บัญชีแยกประเภทย่อย</h2>'+emptyBlock('บัญชีย่อยของลูกหนี้และเจ้าหนี้แต่ละราย จะแสดงที่นี่เมื่อมีการซื้อหรือขายเป็นเงินเชื่อ พร้อมตรวจว่ายอดรวมตรงกับบัญชีคุม');const u=upto();let h=perBar('ยอดสะสมถึงสิ้นเดือน');[['102','ลูกหนี้การค้า'],['201','เจ้าหนี้การค้า']].forEach(([a,t])=>{const ks=subsOf(a),act=ks.filter(k=>lines(u).some(l=>l.s===k));
  h+=`<h2>บัญชีแยกประเภทย่อย${t}</h2>`+(act.length?act.map(k=>ledgerTable(`${S[k][0]} — ${k}`,subRows(a,k,u))).join(''):'<p class="sub">ยังไม่มีรายการ</p>');
- const x=subOk(a,u);h+=`<div class="sc"><table><tr><th>รหัส</th><th>ชื่อ${t.replace('การค้า','')}</th><th class="n">ยอดคงค้าง</th></tr>`+ks.map(k=>`<tr><td>${k}</td><td>${esc(S[k][0])}</td><td class="n">${fmt(Math.abs(bal(a,k,u)))}</td></tr>`).join('')+`<tr class="t"><td colspan="2">รวมบัญชีย่อย</td><td class="n">${fmt(Math.abs(x.sum))}</td></tr></table></div>`;
+ const x=subOk(a,u);h+=`<div class="sc"><table class="wt"><tr><th>รหัส</th><th>ชื่อ${t.replace('การค้า','')}</th><th class="n">ยอดคงค้าง</th></tr>`+ks.map(k=>`<tr><td>${k}</td><td>${esc(S[k][0])}</td><td class="n">${fmt(Math.abs(bal(a,k,u)))}</td></tr>`).join('')+`<tr class="t"><td colspan="2">รวมบัญชีย่อย</td><td class="n">${fmt(Math.abs(x.sum))}</td></tr></table></div>`;
  h+=`<div class="msg ${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'} ยอดรวมบัญชีย่อย ${fmt(Math.abs(x.sum))} ${x.ok?'ตรงกับ':'ไม่ตรงกับ'}บัญชีคุม ${a} ${A[a][0]} (${fmt(Math.abs(x.c))})</div>`});return h}
 
 /* ================= งบทดลอง ================= */
 function tbTot(u){let D=0,C=0;Object.keys(A).forEach(a=>{const b=bal(a,null,u);if(b>0)D+=b;else C-=b});return{D:r2(D),C:r2(C)}}
-function tb(){if(!E.length)return'<h2>งบทดลอง</h2>'+emptyBlock('งบทดลองจะแสดงที่นี่เมื่อมีรายการ ระบบดึงยอดคงเหลือจากบัญชีแยกประเภท และเตือนทันทีถ้ายอดเดบิตไม่เท่ากับเครดิต');const u=upto();let h=`<tr><th>ชื่อบัญชี</th><th>เลขที่บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th></tr>`;
- Object.keys(A).forEach(a=>{if(!lines(u).some(l=>l.a===a))return;const b=bal(a,null,u);h+=`<tr><td>${esc(A[a][0])}</td><td>${a}</td><td class="n">${b>0?fmt(b):''}</td><td class="n">${b<0?fmt(-b):''}</td></tr>`});
+function tb(){if(!E.length)return'<h2>งบทดลอง</h2>'+emptyBlock('งบทดลองจะแสดงที่นี่เมื่อมีรายการ ระบบดึงยอดคงเหลือจากบัญชีแยกประเภท และเตือนทันทีถ้ายอดเดบิตไม่เท่ากับเครดิต');const u=upto();let h=`<tr><th>ชื่อบัญชี</th><th class="num">เลขที่บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th></tr>`;
+ Object.keys(A).forEach(a=>{if(!lines(u).some(l=>l.a===a))return;const b=bal(a,null,u);h+=`<tr><td>${esc(A[a][0])}</td><td class="num">${a}</td><td class="n">${b>0?fmt(b):''}</td><td class="n">${b<0?fmt(-b):''}</td></tr>`});
  const{D,C}=tbTot(u),ok=D===C,ar=subOk('102',u),ap=subOk('201',u);
- h+=`<tr class="t"><td colspan="2">รวม</td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td></tr>`;
+ h+=`<tr class="t"><td>รวม</td><td class="num"></td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td></tr>`;
  const badE=E.filter(e=>(!u||e.d<=u)&&chk(e.L));
  return perBar('ณ สิ้นเดือน')+`<h2 style="text-align:center">ร้านพาดพุง<br>งบทดลอง<br>ณ วันที่ ${u?dtL(u):'–'}</h2><div class="msg ${ok?'ok':'bad'}">${ok?'✓ งบทดลองสมดุล: ยอดเดบิตเท่ากับยอดเครดิต':'⚠ แจ้งเตือน: ยอดเดบิต ('+fmt(D)+') ไม่เท่ากับยอดเครดิต ('+fmt(C)+') ผลต่าง '+fmt(Math.abs(D-C))}</div>
  ${badE.length?`<div class="card"><b>รายการที่ทำให้งบทดลองไม่สมดุล</b><div class="sc"><table>${badE.map(e=>`<tr><td>${dt(e.d)}</td><td>${J[e.j][1]}</td><td class="wr">${esc(e.desc)}</td><td class="wr" style="color:var(--bad)">${chk(e.L)}</td>${act(e)}</tr>`).join('')}</table></div></div>`:''}
- <div class="sc"><table>${h}</table></div>
+ <div class="sc"><table class="wt">${h}</table></div>
  <div class="msg ${ar.ok&&ap.ok?'ok':'bad'}">${ar.ok?'✓':'✗'} ลูกหนี้รายตัวรวม ${fmt(Math.abs(ar.sum))} ${ar.ok?'=':'≠'} บัญชีคุมลูกหนี้ · ${ap.ok?'✓':'✗'} เจ้าหนี้รายตัวรวม ${fmt(Math.abs(ap.sum))} ${ap.ok?'=':'≠'} บัญชีคุมเจ้าหนี้</div>
  <p class="sub">หมายเหตุ: 103 สินค้าคงเหลือ ยังไม่มียอดก่อนปรับปรุง เพราะใช้ระบบสินค้าคงเหลือแบบสิ้นงวด (Periodic)</p>`}
 
@@ -357,11 +382,11 @@ function chart(){let h=`<tr><th>เลขที่บัญชี</th><th>ชื
  Object.keys(A).sort().forEach(a=>{h+=`<tr><td>${a}</td><td>${esc(A[a][0])}</td><td>${a[0]} ${CAT[a[0]]}</td><td>${A[a][1]==='D'?'เดบิต':'เครดิต'}</td><td class="noprint act">${custA[a]?`<button class="x" onclick="delCust('A','${a}')">ลบ</button>`:''}</td></tr>`});
  let s=`<tr><th>รหัส</th><th>ชื่อ</th><th>บัญชีคุม</th><th class="noprint"></th></tr>`;Object.keys(S).sort().forEach(k=>{s+=`<tr><td>${k}</td><td>${esc(S[k][0])}</td><td>${S[k][1]} ${A[S[k][1]][0]}</td><td class="noprint act">${custS[k]?`<button class="x" onclick="delCust('S','${k}')">ลบ</button>`:''}</td></tr>`});
  let j=`<tr><th>สมุดรายวัน</th><th>อักษรย่อ</th><th>ใช้บันทึก</th></tr>`;Object.keys(J).forEach(k=>{j+=`<tr><td>${J[k][0]}</td><td>${J[k][1]}</td><td class="wr">${USE[k]}</td></tr>`});
- return`<h2>ผังบัญชี ร้านพาดพุง</h2><div class="sc"><table>${h}</table></div>
+ return`<h2>ผังบัญชี ร้านพาดพุง</h2><div class="sc"><table class="wt">${h}</table></div>
  <div class="card noprint"><b>เพิ่มบัญชีใหม่</b><form class="f" onsubmit="addAcct();return false" style="margin-top:6px"><label>เลขที่บัญชี (3 หลัก)<input id="na" inputmode="numeric" maxlength="3" placeholder="506" style="width:110px"></label><label class="grow">ชื่อบัญชี<input id="nn2" placeholder="เช่น ค่าโฆษณา"></label><label>ยอดปกติ<select id="nsd"><option value="auto">ตามหมวด</option><option value="D">เดบิต</option><option value="C">เครดิต</option></select></label><button class="p" type="submit">เพิ่มบัญชี</button></form></div>
- <h2>บัญชีย่อย (ลูกหนี้และเจ้าหนี้รายตัว)</h2><div class="sc"><table>${s}</table></div>
+ <h2>บัญชีย่อย (ลูกหนี้และเจ้าหนี้รายตัว)</h2><div class="sc"><table class="wt">${s}</table></div>
  <div class="card noprint"><b>เพิ่มลูกหนี้ / เจ้าหนี้รายใหม่</b><form class="f" onsubmit="addSub();return false" style="margin-top:6px"><label>ประเภท<select id="nt"><option value="102">ลูกหนี้ (102)</option><option value="201">เจ้าหนี้ (201)</option></select></label><label class="grow">ชื่อ (สมมติ)<input id="nn" placeholder="เช่น ร้านหนังสือดาวเรือง"></label><button class="p" type="submit">เพิ่ม</button></form><p class="sub">ใช้ชื่อสมมติเท่านั้น ห้ามใส่ชื่อลูกค้าจริงตามหลักจริยธรรมของงาน</p></div>
- <h2>ขอบเขตระบบ: สมุดรายวัน 5 เล่ม</h2><div class="sc"><table>${j}</table></div>`}
+ <h2>ขอบเขตระบบ: สมุดรายวัน 5 เล่ม</h2><div class="sc"><table class="wt">${j}</table></div>`}
 function addSub(){const t=val('nt'),n=val('nn').trim();if(!n)return say('กรุณากรอกชื่อ',0);if(Object.values(S).some(x=>x[0]===n&&x[1]===t))return say('มีชื่อนี้อยู่แล้ว',0);
  let i=1;while(S[t+i])i++;custS[t+i]=[n,t];rebuild();persist();render();say(`เพิ่ม${t==='102'?'ลูกหนี้':'เจ้าหนี้'}รายใหม่แล้ว: ${t+i} ${esc(n)}`,1)}
 function addAcct(){const no=val('na').trim(),n=val('nn2').trim(),sd=val('nsd');
@@ -376,8 +401,8 @@ function txTable(){const es=[...E].sort(cmp);
  const cnt=Object.keys(J).map(j=>`${J[j][1]} ${E.filter(e=>e.j===j).length} รายการ`).join(' · ');
  let h=`<tr><th>#</th><th>วันที่</th><th>รายการค้า</th><th>สมุด</th><th>การบันทึกบัญชี</th><th class="n">จำนวนเงิน</th><th>เหตุผลที่บันทึกในสมุดเล่มนี้</th><th class="noprint"></th></tr>`;
  es.forEach((e,i)=>{const je=e.L.filter(l=>l.dr).map(l=>`Dr ${esc(nm(l.a,l.s))} ${fmt(l.dr)}`).concat(e.L.filter(l=>l.cr).map(l=>`&nbsp;&nbsp;&nbsp;Cr ${esc(nm(l.a,l.s))} ${fmt(l.cr)}`)).join('<br>');
-  h+=`<tr><td>${i+1}</td><td>${dt(e.d)}</td><td class="wr">${esc(e.desc)}${e.ref?' <span class="sub">('+esc(e.ref)+')</span>':''}</td><td>${J[e.j][1]}</td><td>${je}</td><td class="n">${fmt(sumDr(e))}</td><td class="wr">${esc(e.why||WHY[e.j])}</td>${act(e)}</tr>`});
- return`<h2>ตารางรายการค้า (${es.length} รายการ)</h2><div class="row"><span class="sub" style="margin:0">${cnt}</span><button class="noprint" onclick="csv()">⬇ ส่งออกเป็นไฟล์ Excel (CSV)</button></div><div class="sc"><table>${h}</table></div>`}
+  h+=`<tr><td class="ix">${i+1}</td><td>${dt(e.d)}</td><td class="wr">${esc(e.desc)}${e.ref?' <span class="sub">('+esc(e.ref)+')</span>':''}</td><td>${J[e.j][1]}</td><td class="blk">${je}</td><td class="n">${fmt(sumDr(e))}</td><td class="wr blk">${esc(e.why||WHY[e.j])}</td>${act(e)}</tr>`});
+ return`<h2>ตารางรายการค้า (${es.length} รายการ)</h2><div class="row"><span class="sub" style="margin:0">${cnt}</span><button class="noprint" onclick="csv()">⬇ ส่งออกเป็นไฟล์ Excel (CSV)</button></div><div class="sc"><table class="rt">${h}</table></div>`}
 
 /* ================= นำเข้า / ส่งออก ================= */
 function dl(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
@@ -393,9 +418,12 @@ const NAV=[['ภาพรวม',[['H','หน้าหลัก'],['A','ผั�
 function render(){const t=tbTot(null);
  $('nav').innerHTML=`<select class="navsel" aria-label="ไปที่หน้า" onchange="go(this.value)">${NAV.map(([g,it])=>`<optgroup label="${g}">${it.map(([k,n])=>`<option value="${k}"${k===tab?' selected':''}>${n}${k==='T'&&t.D!==t.C?' ⚠':''}</option>`).join('')}</optgroup>`).join('')}</select>`+NAV.map(([g,it])=>`<div class="grp"><span>${g}</span><div>${it.map(([k,n])=>`<button class="nv${k===tab?' cur':''}"${k===tab?' aria-current="page"':''} onclick="go('${k}')">${n}${k==='T'&&t.D!==t.C?' ⚠':''}</button>`).join('')}</div></div>`).join('');
  let h;if(J[tab])h=jPage(tab);else if(tab==='A')h=chart();else if(tab==='X')h=txTable();else if(tab==='L')h=ledger();else if(tab==='U')h=subl();else if(tab==='T')h=tb();else h=home();
- $('main').innerHTML=h;
+ $('main').innerHTML=h;labelTables();
  if(J[tab]){$('d').value=lastD||(E.length?[...E].sort(cmp).pop().d:'2026-12-01');const e=edit&&E.find(x=>x.id===edit);if(e)fill(e);tgl();renderG();pv()}
  $('stat').textContent=E.length?`${E.length} รายการ · บันทึกไว้ในเบราว์เซอร์นี้`:''}
+function labelTables(){document.querySelectorAll('#main table.rt').forEach(t=>{let hd=null;
+ [...t.rows].forEach(r=>{if(r.querySelector('th')){if(!hd){hd=[...r.cells].map(c=>[...c.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '));r.classList.add('hd')}return}
+  let col=0;[...r.cells].forEach(c=>{if(c.colSpan>1)c.classList.add('lbl');else c.dataset.label=hd?(hd[col]||''):'';col+=c.colSpan})})})}
 function go(k){if(edit&&k!==tab)edit=null;if(k==='G'&&tab!=='G')gL=blankG();tab=k;if(k==='H')wq=WZ[wq]?wq:'q1';render();say('');window.scrollTo({top:0})}
 function del(id){if(!confirm('ลบรายการนี้?'))return;E=E.filter(e=>e.id!==id);if(edit===id){edit=null;gL=blankG()}persist();render();say('ลบรายการแล้ว',1)}
 function undo(){if(!E.length)return say('ไม่มีรายการให้ลบ',0);const m=Math.max(...E.map(e=>e.id)),e=E.find(x=>x.id===m);if(!confirm(`ลบรายการล่าสุด “${e.desc}”?`))return;E=E.filter(x=>x.id!==m);if(edit===m)edit=null;persist();render();say('ลบรายการล่าสุดแล้ว',1)}
