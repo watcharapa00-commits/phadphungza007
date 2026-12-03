@@ -5,56 +5,58 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf8f3;--fg:#2b2622;--mut:#6f655c;--acink:#a3471f;--card:#fff;--line:#e5ddd2;--ac:#b4532a;--acbg:#fbeee6;--ok:#1f7a4d;--bad:#c0392b;--warn:#8a5c00;--okbg:#e6f4ec;--badbg:#fbe8e5;--warnbg:#fff4d6;--th:#f4eee6;--acfg:#fff;--side:#f3ede4;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--bg:#fbf8f3;--fg:#2b2622;--mut:#6f655c;--acink:#a3471f;--card:#fff;--line:#e5ddd2;--ac:#b4532a;--acbg:#fbeee6;--ok:#1f7a4d;--bad:#c0392b;--warn:#8a5c00;--okbg:#e6f4ec;--badbg:#fbe8e5;--warnbg:#fff4d6;--th:#f4eee6;--acfg:#fff;--side:#f3ede4;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--t-meta:13px;--t-label:14px;--t-body:16px;--t-h2:19px;--t-brand:18px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#1c1917;--fg:#f1ebe4;--mut:#a89d92;--card:#272320;--line:#3b3530;--ac:#e8845a;--acbg:#3a2a21;--ok:#5fd09a;--bad:#ff8a7a;--warn:#f0c560;--okbg:#18301f;--badbg:#3a1f1b;--warnbg:#3a3018;--th:#2f2a26;--acfg:#1c1917;--side:#221e1b;--acink:#e8845a;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:var(--t-body);line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2{line-height:1.35}h2{text-wrap:balance}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh;min-height:100dvh}
 .side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:var(--s5) var(--s4);display:flex;flex-direction:column;gap:var(--s5)}
-.brand h1{font-size:18px;line-height:1.35;margin:0}.brand h1 span{display:block}
+.brand h1{font-size:var(--t-brand);line-height:1.35;margin:0}.brand h1 span{display:block}
+.meta .sub{font-size:var(--t-meta)}
 .meta{margin-top:auto;display:flex;flex-direction:column;gap:var(--s2)}.meta .sub{margin:0}
 .main{min-width:0;padding:var(--s5) var(--s5) var(--s7)}.mw{max-width:1120px}
 .foot{display:none}
 .skip{position:absolute;left:var(--s2);top:-60px;background:var(--ac);color:var(--acfg);padding:var(--s2) var(--s3);border-radius:8px;z-index:30}.skip:focus{top:var(--s2)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding-bottom:var(--s4);margin-bottom:var(--s2);border-bottom:1px solid var(--line)}
-.hintline{color:var(--mut);font-size:13.5px}
+.hintline{color:var(--mut);font-size:var(--t-label)}
 #main>h2:first-child,#main>.card:first-child{margin-top:var(--s3)}
-h2{font-size:16px;margin:var(--s6) 0 var(--s3)}
-.sub{color:var(--mut);font-size:13px;margin:var(--s1) 0 var(--s3)}
+h2{font-size:var(--t-h2);margin:var(--s6) 0 var(--s3)}
+.sub{color:var(--mut);font-size:var(--t-label);line-height:1.5;margin:var(--s1) 0 var(--s3)}
 button,select,input,.btn{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 button,.btn{cursor:pointer;display:inline-block}button:hover,.btn:hover{border-color:var(--ac)}
 button.on,button.p{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
-button.x,button.e{padding:2px 8px;font-size:12px}button.x{color:var(--bad)}button.e{color:var(--ac)}
+button.x,button.e{padding:2px 8px;font-size:var(--t-meta)}button.x{color:var(--bad)}button.e{color:var(--ac)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0;align-items:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:var(--s4);margin:var(--s3) 0}
 .card.editing{border:2px solid var(--ac)}
-.f{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:end}.f label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:var(--s1)}
+.f{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:end}.f label{display:flex;flex-direction:column;font-size:var(--t-label);line-height:1.4;color:var(--mut);gap:var(--s1)}
 .f label.grow{flex:1 1 260px}.f label.grow input{width:100%}
 .sc{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .card .sc{border:none}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:var(--t-label);line-height:1.5}
 th,td{border-bottom:1px solid var(--line);padding:var(--s2);text-align:left;white-space:nowrap;vertical-align:top}
 th:first-child,td:first-child{padding-left:var(--s3)}th:last-child,td:last-child{padding-right:var(--s3)}
-th{color:var(--mut);font-weight:600;background:var(--th)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-td.wr{white-space:normal;min-width:160px}td.act{white-space:nowrap;text-align:right}
+th{color:var(--mut);font-weight:600;font-size:var(--t-meta);background:var(--th)}th .ths{display:block;font-weight:400}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.wr{white-space:normal;min-width:150px}td.act{white-space:nowrap;text-align:right}
 tr.t td{font-weight:700;border-top:2px solid var(--fg)}
-tr.ref td{color:var(--mut);font-size:12px;border-bottom:none}
+tr.ref td{color:var(--mut);font-size:var(--t-meta);border-bottom:none}
 .msg{padding:var(--s2) var(--s3);border-radius:8px;margin:var(--s2) 0;font-weight:600}
 .ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}.neu{background:var(--th);color:var(--mut);font-weight:400}
-.stat{color:var(--mut);font-size:12px}
+.stat{color:var(--mut);font-size:var(--t-meta)}
 .nav{display:flex;flex-direction:column;gap:var(--s5)}
 .navsel{display:none;width:100%;font-weight:600}
-.grp{display:flex;flex-direction:column;gap:var(--s1)}.grp>span{font-size:12px;color:var(--mut);font-weight:600;padding:0 var(--s3)}.grp>div{display:flex;flex-direction:column;gap:2px}
+.grp{display:flex;flex-direction:column;gap:var(--s1)}.grp>span{font-size:var(--t-meta);color:var(--mut);font-weight:600;padding:0 var(--s3)}.grp>div{display:flex;flex-direction:column;gap:2px}
 .nv{width:100%;text-align:left;border:0;background:transparent;padding:var(--s2) var(--s3);border-radius:8px;line-height:1.35}
 .nv:hover{background:var(--card)}.nv.cur{background:var(--acbg);color:var(--acink);font-weight:600}
 @media(max-width:1199px){.app{display:block}.side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:var(--s3) var(--s4);gap:var(--s3)}
- .brand h1 span{display:inline}.brand h1{font-size:17px}.meta{display:none}.foot{display:block;margin-top:var(--s6)}
+ .brand h1 span{display:inline}.brand h1{font-size:var(--t-brand)}.meta{display:none}.foot{display:block;margin-top:var(--s6)}
  .nav{flex-direction:row;flex-wrap:wrap;gap:var(--s2) var(--s5)}.grp>span{padding:0 var(--s2)}.grp>div{flex-direction:row;flex-wrap:wrap}.nv{width:auto;padding:6px var(--s2)}
  .main{padding:var(--s4) var(--s4) var(--s6)}}
 @media(max-width:699px){.nav .grp{display:none}.nav .navsel{display:block}}
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}.checks li{display:flex;gap:var(--s2);align-items:baseline}
 .checks .mk{flex:0 0 1.4em;font-weight:700;text-align:center}.checks .mk.ok,.checks .mk.bad,.checks .mk.neu{background:none}.checks .mk.neu{color:var(--mut)}
-details.more{flex-basis:100%;min-width:0}details.more>summary,details.howto>summary{cursor:pointer;color:var(--mut);font-size:13.5px;padding:var(--s1) 0}
+details.more{flex-basis:100%;min-width:0}details.more>summary,details.howto>summary{cursor:pointer;color:var(--mut);font-size:var(--t-label);padding:var(--s1) 0}
 details.more>summary:hover,details.howto>summary:hover{color:var(--fg)}details.more>.f{margin-top:var(--s2)}details.howto{margin-top:var(--s5)}
 .pvbox{background:var(--acbg);border-radius:8px;padding:var(--s2) var(--s3);margin:var(--s2) 0;font-variant-numeric:tabular-nums}
 .tools{position:relative;display:inline-block}.tools summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--card)}
@@ -62,7 +64,7 @@ details.more>summary:hover,details.howto>summary:hover{color:var(--fg)}details.m
 .menu{position:absolute;z-index:20;top:110%;left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 .menu button,.menu .btn{text-align:left;border-color:transparent}.menu .danger{color:var(--bad)}
 .gt td{border-bottom:none;padding:4px}.gt select{max-width:260px}
-ol.steps{margin:0;padding-left:var(--s5);color:var(--mut);font-size:13.5px}
+ol.steps{margin:var(--s2) 0 0;padding-left:var(--s5);color:var(--mut);font-size:var(--t-label);line-height:1.6;max-width:70ch}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000;font-size:12px}.sc,.card{border:none}th{background:#eee}.app{display:block}.side{position:static;height:auto;background:none;border:0;padding:0 0 var(--s3)}.main{padding:0}.mw{max-width:none}}
 </style></head><body><a class="skip" href="#main">ข้ามไปที่เนื้อหา</a><div class="app">
 <aside class="side">
@@ -251,7 +253,7 @@ function simpleTable(j){const es=inPer(j),ca=COLS[j].dr[0],cb=COLS[j].cr[0];let 
  else h+=`<tr class="t"><td colspan="4">รวม ${J[j][0]} (${J[j][1]})</td><td class="n">${fmt(T)}</td><td class="noprint"></td></tr><tr class="ref"><td colspan="4">ผ่านยอดรวมไปบัญชีแยกประเภททั่วไป</td><td class="n">(${ca}) / (${cb})</td><td class="noprint"></td></tr>`;
  return`<div class="sc"><table>${h}</table></div><p class="sub">ยอดรวมผ่านเป็น เดบิต ${ca} ${A[ca][0]} / เครดิต ${cb} ${A[cb][0]} · ✓ = ผ่านไปบัญชีแยกประเภทย่อยรายตัวแล้ว</p>`}
 function multiTable(j){const cols=CD[j],es=inPer(j),T=cols.map(()=>0),exp=j==='R'?'cr':'dr';let OD=0,OC=0;
- let h=`<tr><th>วันที่</th><th>รายการ</th><th>เลขที่</th><th>หน้าบัญชี</th>${cols.map(c=>`<th class="n">${c[0]}<br><small>${c[1]==='dr'?'เดบิต':'เครดิต'}</small></th>`).join('')}<th>บัญชีอื่นๆ<br><small>${exp==='cr'?'เครดิต':'เดบิต'}</small></th><th class="n">จำนวนเงิน</th><th class="noprint"></th></tr>`;
+ let h=`<tr><th>วันที่</th><th>รายการ</th><th>เลขที่</th><th>หน้าบัญชี</th>${cols.map(c=>`<th class="n">${c[0]}<span class="ths">${c[1]==='dr'?'เดบิต':'เครดิต'}</span></th>`).join('')}<th>บัญชีอื่นๆ<span class="ths">${exp==='cr'?'เครดิต':'เดบิต'}</span></th><th class="n">จำนวนเงิน</th><th class="noprint"></th></tr>`;
  es.forEach(e=>{const used=new Set(),v=cols.map((c,i)=>{let s=0;e.L.forEach((l,k)=>{const x=c[1]==='dr'?l.dr:l.cr;if(l.a===c[2]&&x){s+=x;used.add(k)}});T[i]+=s;return s});
   const oth=e.L.filter((l,k)=>!used.has(k));oth.forEach(l=>{OD+=l.dr||0;OC+=l.cr||0});
   const on=oth.map(l=>l.a+' '+esc(A[l.a][0])+((l.dr?'dr':'cr')!==exp?(l.dr?' (เดบิต)':' (เครดิต)'):'')).join('<br>');
@@ -263,7 +265,7 @@ function multiTable(j){const cols=CD[j],es=inPer(j),T=cols.map(()=>0),exp=j==='R
 function genTable(){const es=inPer('G');let D=0,C=0;
  let h=`<tr><th>วัน เดือน ปี</th><th>รายการ / บัญชี</th><th>เลขที่บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th><th class="noprint"></th></tr>`;
  es.forEach(e=>{[...e.L].sort((x,y)=>(y.dr?1:0)-(x.dr?1:0)).forEach((l,k)=>{D+=l.dr||0;C+=l.cr||0;h+=`<tr><td>${k?'':dt(e.d)}</td><td>${l.cr?'&nbsp;&nbsp;&nbsp;&nbsp;':''}${esc(nm(l.a,l.s))}</td><td>${l.a}${l.s?' / '+l.s+' ✓':''}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td>${k?'<td class="noprint"></td>':act(e)}</tr>`});
-  h+=`<tr><td></td><td colspan="4" style="color:var(--mut);font-size:12.5px">(${esc(e.desc)})${e.ref?' '+esc(e.ref):''}</td><td class="noprint"></td></tr>`});
+  h+=`<tr><td></td><td colspan="4" class="sub" style="margin:0">(${esc(e.desc)})${e.ref?' '+esc(e.ref):''}</td><td class="noprint"></td></tr>`});
  if(!es.length)h+=empty(6);else h+=`<tr class="t"><td colspan="3">รวม ${J.G[0]} (${J.G[1]})</td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td><td class="noprint"></td></tr>`;
  return`<div class="sc"><table>${h}</table></div><p class="sub">สมุดรายวันทั่วไปผ่านรายการไปบัญชีแยกประเภททีละบรรทัด</p>`}
 function jPage(j){const e=edit&&E.find(x=>x.id===edit),p=curPer();
@@ -360,7 +362,7 @@ function txTable(){const es=[...E].sort(cmp);
  const cnt=Object.keys(J).map(j=>`${J[j][1]} ${E.filter(e=>e.j===j).length} รายการ`).join(' · ');
  let h=`<tr><th>#</th><th>วันที่</th><th>รายการค้า</th><th>สมุด</th><th>การบันทึกบัญชี</th><th class="n">จำนวนเงิน</th><th>เหตุผลที่บันทึกในสมุดเล่มนี้</th><th class="noprint"></th></tr>`;
  es.forEach((e,i)=>{const je=e.L.filter(l=>l.dr).map(l=>`Dr ${esc(nm(l.a,l.s))} ${fmt(l.dr)}`).concat(e.L.filter(l=>l.cr).map(l=>`&nbsp;&nbsp;&nbsp;Cr ${esc(nm(l.a,l.s))} ${fmt(l.cr)}`)).join('<br>');
-  h+=`<tr><td>${i+1}</td><td>${dt(e.d)}</td><td class="wr">${esc(e.desc)}${e.ref?' <small style="color:var(--mut)">('+esc(e.ref)+')</small>':''}</td><td>${J[e.j][1]}</td><td>${je}</td><td class="n">${fmt(sumDr(e))}</td><td class="wr">${esc(e.why||WHY[e.j])}</td>${act(e)}</tr>`});
+  h+=`<tr><td>${i+1}</td><td>${dt(e.d)}</td><td class="wr">${esc(e.desc)}${e.ref?' <span class="sub">('+esc(e.ref)+')</span>':''}</td><td>${J[e.j][1]}</td><td>${je}</td><td class="n">${fmt(sumDr(e))}</td><td class="wr">${esc(e.why||WHY[e.j])}</td>${act(e)}</tr>`});
  return`<h2>ตารางรายการค้า (${es.length} รายการ)</h2><div class="row"><span class="sub" style="margin:0">${cnt}</span><button class="noprint" onclick="csv()">⬇ ส่งออกเป็นไฟล์ Excel (CSV)</button></div><div class="sc"><table>${h}</table></div>`}
 
 /* ================= นำเข้า / ส่งออก ================= */
