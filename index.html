@@ -43,7 +43,9 @@ button.p:hover,button.on:hover{background:var(--acink);border-color:var(--acink)
 .book th,.book td{border-left:1px solid var(--line)}.book th:first-child,.book td:first-child{border-left:0}.book th.noprint,.book td.noprint{border-left:0}
 .book th.c,.book td.c{text-align:center}.book th{text-align:center;vertical-align:middle}.book th.n{text-align:right}
 .book .st{width:2.6em;text-align:center;padding-left:var(--s1);padding-right:var(--s1);font-variant-numeric:tabular-nums;border-left:1px dashed var(--line)}
-.book td.crl{padding-left:3.5em}.book tr.exr td{color:var(--mut);font-size:var(--t-meta);border-bottom:1px solid var(--line)}.book tr:not(.exr):not(.t):not(.hd) td{border-bottom:1px dotted var(--line)}.exact{display:none;gap:var(--s2);margin-top:var(--s1)}table.book{min-width:600px}.scrollhint{display:none}
+.book td.crl{padding-left:3.5em}.book tr.exr td{color:var(--mut);font-size:var(--t-meta);border-bottom:1px solid var(--line)}.book tr:not(.exr):not(.t):not(.hd) td{border-bottom:1px dotted var(--line)}.exact{display:none;gap:var(--s2);margin-top:var(--s1)}table.book{min-width:600px}
+table.gl{min-width:760px;table-layout:fixed}.gl th,.gl td{padding-left:6px;padding-right:6px}.gl .mid{border-left:3px double var(--fg)!important}.gl td.wr{white-space:normal}.gl td.lbl{text-align:right;font-weight:600}
+.glh{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline}.glh>span:last-child{justify-self:end}.glh .ano{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:0 .45em;font-weight:600;color:var(--fg)}.glb{margin:var(--s2) var(--s3) 0}.scrollhint{display:none}
 button.on,button.p{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
 button.x,button.e{padding:2px 8px;font-size:var(--t-meta)}button.x{color:var(--bad)}button.e{color:var(--ac)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0;align-items:center}
@@ -430,9 +432,22 @@ function ledgerTable(title,rows,id){let r=0,h=`<colgroup><col class="c-d"><col><
  rows.forEach(x=>{r=r2(r+x.dr-x.cr);h+=`<tr><td>${dt(x.d)}</td><td>${esc(x.desc)}</td><td>${x.ref}</td><td class="n">${x.dr?fmt(x.dr):''}</td><td class="n">${x.cr?fmt(x.cr):''}</td><td class="n">${fmt(Math.abs(r))} ${r>0?'Dr':r<0?'Cr':''}</td></tr>`});
  if(!rows.length)h+=`<tr><td colspan="6" style="color:var(--mut)">ยังไม่มีรายการ</td></tr>`;
  return`<div class="card"${id?` id="${id}"`:''}><b>${esc(title)}</b><div class="sc"><table class="rt lg">${h}</table></div></div>`}
+/* บัญชีแยกประเภทแบบมาตรฐาน (แบบตัว T): เดบิตซ้าย เครดิตขวา */
+function contra(l){const o=l.e.L.filter(x=>x!==l&&(l.dr?x.cr:x.dr));return o.length?[...new Set(o.map(x=>A[x.a][0]))].join(', '):l.e.desc}
+function glTable(a,u){const ls=lines(u).filter(l=>l.a===a).sort((x,y)=>cmp(x.e,y.e)),dr=ls.filter(l=>l.dr),cr=ls.filter(l=>l.cr);
+ const yr=ls.length?(+ls[0].e.d.slice(0,4)+543):'',n=Math.max(dr.length,cr.length,1);
+ const side=(arr,i,k)=>{const l=arr[i];if(!l)return'<td class="c mid0"></td><td class="c"></td><td></td><td class="c"></td><td class="n"></td><td class="st"></td>'.replace('mid0',k?'mid':'');
+  const[,m,d]=l.e.d.split('-').map(Number),pm=i?+arr[i-1].e.d.split('-')[1]:0,v=l.dr||l.cr;
+  return`<td class="c${k?' mid':''}">${m!==pm?TA[m-1]:''}</td><td class="c">${d}</td><td class="wr">${esc(contra(l))}</td><td class="c">${fol(l.e.j,l.e.d)}</td><td class="n">${baht(v)}</td><td class="st">${stang(v)}</td>`};
+ let h=`<colgroup><col style="width:3.4em"><col style="width:2.6em"><col><col style="width:3.6em"><col style="width:6.2em"><col style="width:2.4em"><col style="width:3.4em"><col style="width:2.6em"><col><col style="width:3.6em"><col style="width:6.2em"><col style="width:2.4em"></colgroup><tr class="hd"><th colspan="2">พ.ศ. ${yr}</th><th rowspan="2">รายการ</th><th rowspan="2">หน้า<br>บัญชี</th><th colspan="2">เดบิต</th><th colspan="2" class="mid">พ.ศ. ${yr}</th><th rowspan="2">รายการ</th><th rowspan="2">หน้า<br>บัญชี</th><th colspan="2">เครดิต</th></tr>
+ <tr class="hd"><th>เดือน</th><th>วันที่</th><th>บาท</th><th class="st">สต.</th><th class="mid">เดือน</th><th>วันที่</th><th>บาท</th><th class="st">สต.</th></tr>`;
+ for(let i=0;i<n;i++)h+=`<tr>${side(dr,i,0)}${side(cr,i,1)}</tr>`;
+ const D=r2(dr.reduce((x,l)=>x+l.dr,0)),C=r2(cr.reduce((x,l)=>x+l.cr,0)),b=r2(D-C);
+ if(dr.length>1||cr.length>1||(dr.length&&cr.length))h+=`<tr class="t"><td colspan="4" class="lbl">รวม</td><td class="n">${D?baht(D):''}</td><td class="st">${D?stang(D):''}</td><td colspan="4" class="lbl mid">รวม</td><td class="n">${C?baht(C):''}</td><td class="st">${C?stang(C):''}</td></tr>`;
+ return`<div class="card glc" id="acc-${a}"><div class="pg glh"><span></span><b>บัญชี${esc(A[a][0])}</b><span>เลขที่ <span class="ano">${a}</span></span></div><div class="sc"><table class="book gl">${h}</table></div><p class="sub glb">ยอดคงเหลือ ${fmt(Math.abs(b))}${b>0?' (ด้านเดบิต)':b<0?' (ด้านเครดิต)':''}</p></div>`}
 function ledger(){const u=upto(),ks=Object.keys(A).filter(a=>lines(u).some(l=>l.a===a));
  const seg=`<p class="sub">ทุกบรรทัดในสมุดรายวันผ่านไปบัญชีแยกประเภททั่วไปทันทีที่บันทึก · ช่อง “หน้าบัญชี” บอกว่ามาจากสมุดเล่มไหน</p>`;
- return'<h2>บัญชีแยกประเภททั่วไป</h2>'+perBar('ยอดสะสมถึงสิ้นเดือน')+seg+(ks.length?`<nav class="jump noprint" aria-label="ไปที่บัญชี">${ks.map(a=>`<a href="#acc-${a}">${a} ${esc(A[a][0])}</a>`).join('')}</nav>`+ks.map(a=>ledgerTable(`${A[a][0]} — เลขที่ ${a}`,glRows(a,u),'acc-'+a)).join(''):emptyBlock('บัญชีแยกประเภทแต่ละบัญชีจะแสดงที่นี่ทันทีที่บันทึกรายการแรก ระบบผ่านรายการจากสมุดรายวันให้อัตโนมัติ'))}
+ return'<h2>บัญชีแยกประเภททั่วไป</h2>'+perBar('ยอดสะสมถึงสิ้นเดือน')+seg+(ks.length?`<nav class="jump noprint" aria-label="ไปที่บัญชี">${ks.map(a=>`<a href="#acc-${a}">${a} ${esc(A[a][0])}</a>`).join('')}</nav>`+`<p class="sub scrollhint noprint">ตารางกว้างกว่าจอ – ปัดซ้าย-ขวาเพื่อดูด้านเครดิต</p>`+ks.map(a=>glTable(a,u)).join(''):emptyBlock('บัญชีแยกประเภทแต่ละบัญชีจะแสดงที่นี่ทันทีที่บันทึกรายการแรก ระบบผ่านรายการจากสมุดรายวันให้อัตโนมัติ'))}
 function subRows(a,s,u){return lines(u).filter(l=>l.a===a&&l.s===s).sort((x,y)=>cmp(x.e,y.e)).map(l=>({d:l.e.d,desc:l.e.desc,ref:fol(l.e.j,l.e.d),dr:l.dr||0,cr:l.cr||0}))}
 function subOk(a,u){const sum=r2(subsOf(a).reduce((x,k)=>x+bal(a,k,u),0)),c=bal(a,null,u);return{sum,c,ok:sum===c}}
 function subl(){if(!E.length)return'<h2>บัญชีแยกประเภทย่อย</h2>'+emptyBlock('บัญชีย่อยของลูกหนี้และเจ้าหนี้แต่ละราย จะแสดงที่นี่เมื่อมีการซื้อหรือขายเป็นเงินเชื่อ พร้อมตรวจว่ายอดรวมตรงกับบัญชีคุม');const u=upto();let h=perBar('ยอดสะสมถึงสิ้นเดือน');[['102','ลูกหนี้การค้า'],['201','เจ้าหนี้การค้า']].forEach(([a,t])=>{const ks=subsOf(a),act=ks.filter(k=>lines(u).some(l=>l.s===k));
