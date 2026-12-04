@@ -122,7 +122,8 @@ ol.steps{margin:var(--s2) 0 0;padding-left:var(--s5);color:var(--mut);font-size:
  .tools[open]::before{content:"";position:fixed;inset:0;z-index:19;background:rgba(20,15,10,.32)}
 }
 @media screen and (max-width:639px){.scrollhint{display:block}}
-@media screen and (max-width:400px){.wt .num{display:none}}
+@media screen and (max-width:400px){.wt:not(.tbt) .num{display:none}.tbt th,.tbt td{padding-left:6px;padding-right:6px}}
+.tbt .num{text-align:center;width:4.5em}
 @media (pointer:coarse){button,.btn,select,input,.tools summary{min-height:44px}.nv{min-height:44px}
  button.x,button.e{min-height:44px;padding:var(--s2) var(--s3)}details.more>summary,details.howto>summary{padding:var(--s2) 0;min-height:44px;display:flex;align-items:center;gap:var(--s2)}
  details.more>summary::before,details.howto>summary::before{content:"▸";font-size:var(--t-meta)}details[open].more>summary::before,details[open].howto>summary::before{content:"▾"}details.more>summary,details.howto>summary{list-style:none}details.more>summary::-webkit-details-marker,details.howto>summary::-webkit-details-marker{display:none}}
@@ -441,7 +442,7 @@ function subl(){if(!E.length)return'<h2>บัญชีแยกประเภ�
 
 /* ================= งบทดลอง ================= */
 function tbTot(u){let D=0,C=0;Object.keys(A).forEach(a=>{const b=bal(a,null,u);if(b>0)D+=b;else C-=b});return{D:r2(D),C:r2(C)}}
-function tb(){if(!E.length)return'<h2>งบทดลอง</h2>'+emptyBlock('งบทดลองจะแสดงที่นี่เมื่อมีรายการ ระบบดึงยอดคงเหลือจากบัญชีแยกประเภท และเตือนทันทีถ้ายอดเดบิตไม่เท่ากับเครดิต');const u=upto();let h=`<tr><th>ชื่อบัญชี</th><th class="num">เลขที่บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th></tr>`;
+function tb(){if(!E.length)return'<h2>งบทดลอง</h2>'+emptyBlock('งบทดลองจะแสดงที่นี่เมื่อมีรายการ ระบบดึงยอดคงเหลือจากบัญชีแยกประเภท และเตือนทันทีถ้ายอดเดบิตไม่เท่ากับเครดิต');const u=upto();let h=`<tr><th>ชื่อบัญชี</th><th class="num">เลขที่<br>บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th></tr>`;
  Object.keys(A).forEach(a=>{if(!lines(u).some(l=>l.a===a))return;const b=bal(a,null,u);h+=`<tr><td>${esc(A[a][0])}</td><td class="num">${a}</td><td class="n">${b>0?fmt(b):''}</td><td class="n">${b<0?fmt(-b):''}</td></tr>`});
  const{D,C}=tbTot(u),ok=D===C,ar=subOk('102',u),ap=subOk('201',u);
  h+=`<tr class="t"><td>รวม</td><td class="num"></td><td class="n">${fmt(D)}</td><td class="n">${fmt(C)}</td></tr>`;
@@ -449,7 +450,7 @@ function tb(){if(!E.length)return'<h2>งบทดลอง</h2>'+emptyBlock('�
  return perBar('ณ สิ้นเดือน')+`<div class="tbw"><h2 style="text-align:center">ร้านพาดพุง<br>งบทดลอง<br>ณ วันที่ ${u?dtL(u):'–'}</h2><div class="msg ${ok?'ok':'bad'}">${ok?'✓ งบทดลองสมดุล: ยอดเดบิตเท่ากับยอดเครดิต':'⚠ แจ้งเตือน: ยอดเดบิต ('+fmt(D)+') ไม่เท่ากับยอดเครดิต ('+fmt(C)+') ผลต่าง '+fmt(Math.abs(D-C))}</div>
  ${ok?`<div class="row noprint"><button onclick="forceBad()">ทดลองใส่รายการไม่สมดุล</button><span class="sub" style="margin:0">ดูว่าระบบแจ้งเตือนอย่างไรเมื่อเดบิตไม่เท่ากับเครดิต (ลบทิ้งได้ทันที)</span></div>`:''}
  ${badE.length?`<div class="card"><b>รายการที่ทำให้งบทดลองไม่สมดุล</b><div class="sc"><table>${badE.map(e=>`<tr><td>${dt(e.d)}</td><td>${J[e.j][1]}</td><td class="wr">${esc(e.desc)}</td><td class="wr" style="color:var(--bad)">${chk(e.L)}</td>${act(e)}</tr>`).join('')}</table></div></div>`:''}
- <div class="sc"><table class="wt">${h}</table></div>
+ <div class="sc"><table class="wt tbt">${h}</table></div>
  <div class="msg ${ar.ok&&ap.ok?'ok':'bad'}">${ar.ok?'✓':'✗'} ลูกหนี้รายตัวรวม ${fmt(Math.abs(ar.sum))} ${ar.ok?'=':'≠'} บัญชีคุมลูกหนี้ · ${ap.ok?'✓':'✗'} เจ้าหนี้รายตัวรวม ${fmt(Math.abs(ap.sum))} ${ap.ok?'=':'≠'} บัญชีคุมเจ้าหนี้</div>
  <p class="sub">หมายเหตุ: 103 สินค้าคงเหลือ ยังไม่มียอดก่อนปรับปรุง เพราะใช้ระบบสินค้าคงเหลือแบบสิ้นงวด (Periodic)</p></div>`}
 
