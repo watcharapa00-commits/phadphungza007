@@ -45,7 +45,7 @@ button.p:hover,button.on:hover{background:var(--acink);border-color:var(--acink)
 .book .st{width:2.6em;text-align:center;padding-left:var(--s1);padding-right:var(--s1);font-variant-numeric:tabular-nums;border-left:1px dashed var(--line)}
 .book td.crl{padding-left:3.5em}.book tr.exr td{color:var(--mut);font-size:var(--t-meta);border-bottom:1px solid var(--line)}.book tr:not(.exr):not(.t):not(.hd) td{border-bottom:1px dotted var(--line)}.exact{display:none;gap:var(--s2);margin-top:var(--s1)}table.book{min-width:600px}
 table.gl{min-width:760px;table-layout:fixed}.gl th,.gl td{padding-left:6px;padding-right:6px}.gl .mid{border-left:3px double var(--fg)!important}.gl td.wr{white-space:normal}.gl td.lbl{text-align:right;font-weight:600}
-.glh{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline}.glh>span:last-child{justify-self:end}.glh .ano{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:0 .45em;font-weight:600;color:var(--fg)}.glb{margin:var(--s2) var(--s3) 0}.scrollhint{display:none}
+.glh{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline}.glh>span:last-child{justify-self:end}.glh .ano{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:0 .45em;font-weight:600;color:var(--fg)}.glb{margin:var(--s2) var(--s3) 0}table.sl{min-width:720px}.sl .mid{border-left:3px double var(--fg)!important}.scrollhint{display:none}
 button.on,button.p{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
 button.x,button.e{padding:2px 8px;font-size:var(--t-meta)}button.x{color:var(--bad)}button.e{color:var(--ac)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0;align-items:center}
@@ -229,14 +229,14 @@ button.p:hover,button.on:hover{background:#552c21;border-color:#552c21}
 </div>
 <script>
 /* ================= ผังบัญชี ================= */
-const BASE_A={'101':['เงินสด','D'],'102':['ลูกหนี้การค้า','D'],'103':['สินค้าคงเหลือ','D'],'104':['อุปกรณ์สำนักงาน','D'],'201':['เจ้าหนี้การค้า','C'],'202':['เจ้าหนี้อื่น','C'],'301':['ทุน-เจ้าของกิจการ','C'],'302':['ถอนใช้ส่วนตัว','D'],'401':['ขายสินค้า','C'],'402':['รับคืนสินค้าและส่วนลดจ่าย','D'],'501':['ซื้อสินค้า','D'],'502':['ส่งคืนสินค้าและส่วนลดรับ','C'],'503':['ค่าขนส่งเข้า','D'],'504':['ค่าเช่าร้าน','D'],'505':['ค่าสาธารณูปโภค','D']};
-const BASE_S={'1021':['โรงเรียนบ้านสวนวิทยา','102'],'1022':['ร้านก๊อปปี้เซ็นเตอร์','102'],'1023':['บริษัท โมเดิร์นออฟฟิศ จำกัด','102'],'2011':['หจก. สยามเครื่องเขียนขายส่ง','201'],'2012':['บริษัท ดินสอไทย จำกัด','201']};
+const BASE_A={'101':['เงินสด','D'],'102':['ลูกหนี้การค้า','D'],'103':['สินค้าคงเหลือ','D'],'104':['อุปกรณ์สำนักงาน','D'],'201':['เจ้าหนี้การค้า','C'],'202':['เจ้าหนี้อื่น','C'],'301':['ทุน-พาดพุง','C'],'302':['ถอนใช้ส่วนตัว','D'],'401':['ขายสินค้า','C'],'402':['ขายรับคืนและส่วนลดจ่าย','D'],'501':['ซื้อสินค้า','D'],'502':['ซื้อส่งคืนและส่วนลดรับ','C'],'503':['ค่าขนส่งเข้า','D'],'504':['ค่าเช่าร้าน','D'],'505':['ค่าไฟฟ้า','D'],'506':['เงินเดือน','D']};
+const BASE_S={'1021':['โรงเรียนบ้านสวน','102'],'1022':['ร้านถ่ายเอกสารมิตร','102'],'2011':['บจก.กระดาษไทย','201'],'2012':['ร้านปากกาดี','201']};
 const J={P:['สมุดรายวันซื้อ','สซ.1'],S:['สมุดรายวันขาย','สข.1'],R:['สมุดรายวันรับเงิน','สร.1'],C:['สมุดรายวันจ่ายเงิน','สจ.1'],G:['สมุดรายวันทั่วไป','สท.1']};
 const CAT={1:'สินทรัพย์',2:'หนี้สิน',3:'ส่วนของเจ้าของ',4:'รายได้',5:'ค่าใช้จ่าย / ต้นทุนซื้อ'};
 const USE={P:'การซื้อสินค้าเพื่อขายเป็นเงินเชื่อเท่านั้น',S:'การขายสินค้าเป็นเงินเชื่อเท่านั้น',R:'ทุกรายการที่ได้รับเงินสด',C:'ทุกรายการที่จ่ายเงินสด',G:'รายการที่ลงสมุด 4 เล่มข้างต้นไม่ได้ เช่น ส่งคืน/รับคืนสินค้า ซื้อสินทรัพย์เป็นเงินเชื่อ'};
 const WHY={P:'ซื้อสินค้าเพื่อขายเป็นเงินเชื่อ → สมุดรายวันซื้อ',S:'ขายสินค้าเป็นเงินเชื่อ → สมุดรายวันขาย',R:'มีการรับเงินสดเข้ากิจการ → สมุดรายวันรับเงิน',C:'มีการจ่ายเงินสดออกจากกิจการ → สมุดรายวันจ่ายเงิน',G:'ไม่เกี่ยวกับเงินสด และไม่ใช่การซื้อ/ขายสินค้าเชื่อ → สมุดรายวันทั่วไป'};
 const RK={cap:['ลงทุนเงินสด','301'],cash:['ขายสินค้าเป็นเงินสด','401'],ar:['รับชำระหนี้จากลูกหนี้','102'],oth:['รับเงินอื่นๆ (เลือกบัญชีเอง)','']};
-const CK={cash:['ซื้อสินค้าเป็นเงินสด','501'],pay:['ชำระหนี้เจ้าหนี้','201'],frt:['ค่าขนส่งเข้า','503'],rent:['ค่าเช่าร้าน','504'],util:['ค่าสาธารณูปโภค','505'],draw:['ถอนใช้ส่วนตัว','302'],oth:['จ่ายเงินอื่นๆ (เลือกบัญชีเอง)','']};
+const CK={cash:['ซื้อสินค้าเป็นเงินสด','501'],pay:['ชำระหนี้เจ้าหนี้','201'],frt:['ค่าขนส่งเข้า','503'],rent:['ค่าเช่าร้าน','504'],util:['ค่าไฟฟ้า','505'],sal:['จ่ายเงินเดือน','506'],draw:['ถอนใช้ส่วนตัว','302'],oth:['จ่ายเงินอื่นๆ (เลือกบัญชีเอง)','']};
 const TM=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const TA=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const KEY='phadphung-ac101-v3',OLD='phadphung-ac101-v2';
@@ -344,7 +344,7 @@ const fMore=(inner,what)=>`<details class="more"${edit?' open':''}><summary>ร�
 const fTail=j=>fMore(fDesc()+fWhy(j),'คำอธิบาย เหตุผล');
 const otherAccts=()=>Object.keys(A).filter(k=>!['101','102','201'].includes(k));
 function formP(){return fD()+fRef('เลขที่ใบกำกับสินค้า','IV-003',1)+`<label>เจ้าหนี้<select id="s">${opt(subsOf('201'),k=>k+' '+S[k][0])}</select></label>`+fAm()+fTail('P')}
-function formS(){return fD()+fRef('เลขที่ใบส่งของ','S-004',1)+`<label>ลูกหนี้<select id="s">${opt(subsOf('102'),k=>k+' '+S[k][0])}</select></label>`+fAm()+fTail('S')}
+function formS(){return fD()+fRef('เลขที่ใบส่งของ','S-003',1)+`<label>ลูกหนี้<select id="s">${opt(subsOf('102'),k=>k+' '+S[k][0])}</select></label>`+fAm()+fTail('S')}
 function formR(){return fD()+`<label>ประเภทการรับเงิน<select id="k">${opt(Object.keys(RK),k=>RK[k][0])}</select></label>`+
  `<label data-k="ar">ลูกหนี้<select id="s">${opt(subsOf('102'),k=>k+' '+S[k][0])}</select></label><label data-k="oth">บัญชีที่เครดิต<select id="oa"><option value="">– เลือกบัญชี –</option>${opt(otherAccts(),k=>k+' '+A[k][0])}</select></label>`+fAm()+
  `<label data-k="ar">ส่วนลดจ่าย (ถ้ามี)<input id="x" type="number" step="0.01" min="0" placeholder="0.00" style="width:130px"></label>`+fMore(fRef('เลขที่ใบเสร็จ','RV-001')+fDesc()+fWhy('R'),'เลขที่ใบเสร็จ คำอธิบาย เหตุผล')}
@@ -449,9 +449,17 @@ function ledger(){const u=upto(),ks=Object.keys(A).filter(a=>lines(u).some(l=>l.
  const seg=`<p class="sub">ทุกบรรทัดในสมุดรายวันผ่านไปบัญชีแยกประเภททั่วไปทันทีที่บันทึก · ช่อง “หน้าบัญชี” บอกว่ามาจากสมุดเล่มไหน</p>`;
  return'<h2>บัญชีแยกประเภททั่วไป</h2>'+perBar('ยอดสะสมถึงสิ้นเดือน')+seg+(ks.length?`<nav class="jump noprint" aria-label="ไปที่บัญชี">${ks.map(a=>`<a href="#acc-${a}">${a} ${esc(A[a][0])}</a>`).join('')}</nav>`+`<p class="sub scrollhint noprint">ตารางกว้างกว่าจอ – ปัดซ้าย-ขวาเพื่อดูด้านเครดิต</p>`+ks.map(a=>glTable(a,u)).join(''):emptyBlock('บัญชีแยกประเภทแต่ละบัญชีจะแสดงที่นี่ทันทีที่บันทึกรายการแรก ระบบผ่านรายการจากสมุดรายวันให้อัตโนมัติ'))}
 function subRows(a,s,u){return lines(u).filter(l=>l.a===a&&l.s===s).sort((x,y)=>cmp(x.e,y.e)).map(l=>({d:l.e.d,desc:l.e.desc,ref:fol(l.e.j,l.e.d),dr:l.dr||0,cr:l.cr||0}))}
+/* บัญชีแยกประเภทย่อยแบบตำรา: เดบิต เครดิต ยอดคงเหลือ */
+function subTable(a,k,u){const ls=lines(u).filter(l=>l.a===a&&l.s===k).sort((x,y)=>cmp(x.e,y.e)),yr=ls.length?(+ls[0].e.d.slice(0,4)+543):'',cr=A[a][1]==='C';let r=0,pm=0;
+ const cg='<colgroup><col style="width:3.4em"><col style="width:2.6em"><col><col style="width:3.6em"><col style="width:6.2em"><col style="width:2.4em"><col style="width:6.2em"><col style="width:2.4em"><col style="width:6.4em"><col style="width:2.4em"></colgroup>';
+ let h=cg+`<tr class="hd"><th colspan="2">พ.ศ. ${yr}</th><th rowspan="2" class="mid">รายการ</th><th rowspan="2" class="mid">หน้า<br>บัญชี</th><th colspan="2" class="mid">เดบิต</th><th colspan="2" class="mid">เครดิต</th><th colspan="2" class="mid">ยอดคงเหลือ</th></tr>
+ <tr class="hd"><th>เดือน</th><th>วันที่</th><th class="mid">บาท</th><th class="st">สต.</th><th class="mid">บาท</th><th class="st">สต.</th><th class="mid">บาท</th><th class="st">สต.</th></tr>`;
+ ls.forEach(l=>{const[,m,d]=l.e.d.split('-').map(Number);r=r2(r+(l.dr||0)-(l.cr||0));const b=cr?-r:r;
+  h+=`<tr><td class="c">${m!==pm?TA[m-1]:''}</td><td class="c">${d}</td><td class="wr mid">${esc(contra(l))}</td><td class="c mid">${fol(l.e.j,l.e.d)}</td><td class="n mid">${l.dr?baht(l.dr):''}</td><td class="st">${l.dr?stang(l.dr):''}</td><td class="n mid">${l.cr?baht(l.cr):''}</td><td class="st">${l.cr?stang(l.cr):''}</td><td class="n mid">${b?baht(b):'-'}</td><td class="st">${b?stang(b):'-'}</td></tr>`;pm=m});
+ return`<div class="card glc"><div class="pg glh"><span></span><b>บัญชี${esc(S[k][0])}</b><span>เลขที่ <span class="ano">${k}</span></span></div><div class="sc"><table class="book gl sl">${h}</table></div></div>`}
 function subOk(a,u){const sum=r2(subsOf(a).reduce((x,k)=>x+bal(a,k,u),0)),c=bal(a,null,u);return{sum,c,ok:sum===c}}
 function subl(){if(!E.length)return'<h2>บัญชีแยกประเภทย่อย</h2>'+emptyBlock('บัญชีย่อยของลูกหนี้และเจ้าหนี้แต่ละราย จะแสดงที่นี่เมื่อมีการซื้อหรือขายเป็นเงินเชื่อ พร้อมตรวจว่ายอดรวมตรงกับบัญชีคุม');const u=upto();let h=perBar('ยอดสะสมถึงสิ้นเดือน');[['102','ลูกหนี้การค้า'],['201','เจ้าหนี้การค้า']].forEach(([a,t])=>{const ks=subsOf(a),act=ks.filter(k=>lines(u).some(l=>l.s===k));
- h+=`<h2>บัญชีแยกประเภทย่อย${t}</h2>`+(act.length?act.map(k=>ledgerTable(`${S[k][0]} — ${k}`,subRows(a,k,u))).join(''):'<p class="sub">ยังไม่มีรายการ</p>');
+ h+=`<h2>บัญชีแยกประเภทย่อย${t}</h2>`+(act.length?`<p class="sub scrollhint noprint">ตารางกว้างกว่าจอ – ปัดซ้าย-ขวาเพื่อดูยอดคงเหลือ</p>`+act.map(k=>subTable(a,k,u)).join(''):'<p class="sub">ยังไม่มีรายการ</p>');
  const x=subOk(a,u);h+=`<div class="sc"><table class="wt"><tr><th>รหัส</th><th>ชื่อ${t.replace('การค้า','')}</th><th class="n">ยอดคงค้าง</th></tr>`+ks.map(k=>`<tr><td>${k}</td><td>${esc(S[k][0])}</td><td class="n">${fmt(Math.abs(bal(a,k,u)))}</td></tr>`).join('')+`<tr class="t"><td colspan="2">รวมบัญชีย่อย</td><td class="n">${fmt(Math.abs(x.sum))}</td></tr></table></div>`;
  h+=`<div class="msg ${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'} ยอดรวมบัญชีย่อย ${fmt(Math.abs(x.sum))} ${x.ok?'ตรงกับ':'ไม่ตรงกับ'}บัญชีคุม ${a} ${A[a][0]} (${fmt(Math.abs(x.c))})</div>`});return h}
 
@@ -505,7 +513,7 @@ function chart(){let h=`<tr><th>เลขที่บัญชี</th><th>ชื
  let s=`<tr><th>รหัส</th><th>ชื่อ</th><th>บัญชีคุม</th><th class="noprint"></th></tr>`;Object.keys(S).sort().forEach(k=>{s+=`<tr><td>${k}</td><td>${esc(S[k][0])}</td><td>${S[k][1]} ${A[S[k][1]][0]}</td><td class="noprint act">${custS[k]?`<button class="x" onclick="delCust('S','${k}')">ลบ</button>`:''}</td></tr>`});
  let j=`<tr><th>สมุดรายวัน</th><th>อักษรย่อ</th><th>ใช้บันทึก</th></tr>`;Object.keys(J).forEach(k=>{j+=`<tr><td>${J[k][0]}</td><td>${J[k][1]}</td><td class="wr">${USE[k]}</td></tr>`});
  return`<h2>ผังบัญชี ร้านพาดพุง</h2><div class="sc"><table class="wt">${h}</table></div>
- <div class="card noprint"><b>เพิ่มบัญชีใหม่</b><form class="f" onsubmit="addAcct();return false" style="margin-top:6px"><label>เลขที่บัญชี (3 หลัก)<input id="na" inputmode="numeric" maxlength="3" placeholder="506" style="width:110px"></label><label class="grow">ชื่อบัญชี<input id="nn2" placeholder="เช่น ค่าโฆษณา"></label><label>ยอดปกติ<select id="nsd"><option value="auto">ตามหมวด</option><option value="D">เดบิต</option><option value="C">เครดิต</option></select></label><button class="p" type="submit">เพิ่มบัญชี</button></form></div>
+ <div class="card noprint"><b>เพิ่มบัญชีใหม่</b><form class="f" onsubmit="addAcct();return false" style="margin-top:6px"><label>เลขที่บัญชี (3 หลัก)<input id="na" inputmode="numeric" maxlength="3" placeholder="507" style="width:110px"></label><label class="grow">ชื่อบัญชี<input id="nn2" placeholder="เช่น ค่าโฆษณา"></label><label>ยอดปกติ<select id="nsd"><option value="auto">ตามหมวด</option><option value="D">เดบิต</option><option value="C">เครดิต</option></select></label><button class="p" type="submit">เพิ่มบัญชี</button></form></div>
  <h2>บัญชีย่อย (ลูกหนี้และเจ้าหนี้รายตัว)</h2><div class="sc"><table class="wt">${s}</table></div>
  <div class="card noprint"><b>เพิ่มลูกหนี้ / เจ้าหนี้รายใหม่</b><form class="f" onsubmit="addSub();return false" style="margin-top:6px"><label>ประเภท<select id="nt"><option value="102">ลูกหนี้ (102)</option><option value="201">เจ้าหนี้ (201)</option></select></label><label class="grow">ชื่อ (สมมติ)<input id="nn" placeholder="เช่น ร้านหนังสือดาวเรือง"></label><button class="p" type="submit">เพิ่ม</button></form><p class="sub">ใช้ชื่อสมมติเท่านั้น ห้ามใส่ชื่อลูกค้าจริงตามหลักจริยธรรมของงาน</p></div>
  <h2>ขอบเขตระบบ: สมุดรายวัน 5 เล่ม</h2><div class="sc"><table class="wt">${j}</table></div>`}
@@ -543,7 +551,7 @@ function render(){const t=tbTot(null);
  $('nav').innerHTML=`<select class="navsel" aria-label="ไปที่หน้า" onchange="go(this.value)">${NAV.map(([g,it])=>`<optgroup label="${g}">${it.map(([k,n])=>`<option value="${k}"${k===tab?' selected':''}>${n}${k==='T'&&t.D!==t.C?' – ไม่สมดุล':''}</option>`).join('')}</optgroup>`).join('')}</select>`+NAV.map(([g,it])=>`<div class="grp"><span>${g}</span><div>${it.map(([k,n])=>`<button class="nv${k===tab?' cur':''}"${k===tab?' aria-current="page"':''} onclick="go('${k}')"><span class="ni" aria-hidden="true">${NI[k]}</span><span class="nl">${n}${k==='T'&&t.D!==t.C?ALERT:''}</span></button>`).join('')}</div></div>`).join('');
  let h;if(J[tab])h=jPage(tab);else if(tab==='A')h=chart();else if(tab==='X')h=txTable();else if(tab==='L')h=ledger();else if(tab==='U')h=subl();else if(tab==='T')h=tb();else h=home();
  $('main').innerHTML=h;labelTables();
- if(J[tab]){$('d').value=lastD||(E.length?[...E].sort(cmp).pop().d:'2026-12-01');const e=edit&&E.find(x=>x.id===edit);if(e)fill(e);tgl();renderG();pv()}
+ if(J[tab]){$('d').value=lastD||(E.length?[...E].sort(cmp).pop().d:'2026-11-01');const e=edit&&E.find(x=>x.id===edit);if(e)fill(e);tgl();renderG();pv()}
  const lb=document.querySelector('.bar>button');if(lb)lb.className=!E.length&&tab!=='H'?'p':'';
  $('stat').textContent=E.length?`${E.length} รายการ · บันทึกไว้ในเบราว์เซอร์นี้`:''}
 function labelTables(){document.querySelectorAll('#main table.rt:not(.book)').forEach(t=>{let hd=null;
@@ -553,7 +561,7 @@ function go(k){if(edit&&k!==tab)edit=null;if(k==='G'&&tab!=='G')gL=blankG();tab=
 function del(id){const e=E.find(x=>x.id===id);if(!e)return;snap();E=E.filter(x=>x.id!==id);if(edit===id){edit=null;gL=blankG()}persist();render();say(`ลบรายการวันที่ ${dtL(e.d)} – ${esc(e.desc)} แล้ว`+UNDO,1);focusForm()}
 function undo(){if(!E.length)return say('ไม่มีรายการให้ลบ',0);const m=Math.max(...E.map(e=>e.id)),e=E.find(x=>x.id===m);snap();E=E.filter(x=>x.id!==m);if(edit===m)edit=null;persist();render();say(`ลบรายการที่บันทึกล่าสุด “${esc(e.desc)}” แล้ว`+UNDO,1)}
 function clr(){if(!E.length)return say('ไม่มีข้อมูลให้ล้าง',0);if(!confirm('ล้างรายการทั้งหมด? (กดเลิกทำได้ทันทีหลังล้าง)'))return;snap();E=[];nid=1;edit=null;persist();render();say('ล้างข้อมูลแล้ว'+UNDO,1)}
-function forceBad(){const d=E.length?[...E].sort(cmp).pop().d:'2026-12-31';E.push({id:nid++,j:'G',d,ref:'TEST',desc:'รายการทดสอบ (เดบิตข้างเดียว)',why:'รายการทดสอบระบบแจ้งเตือน (จงใจให้ไม่สมดุล)',L:[{a:'104',dr:1000}]});
+function forceBad(){const d=E.length?[...E].sort(cmp).pop().d:'2026-11-30';E.push({id:nid++,j:'G',d,ref:'TEST',desc:'รายการทดสอบ (เดบิตข้างเดียว)',why:'รายการทดสอบระบบแจ้งเตือน (จงใจให้ไม่สมดุล)',L:[{a:'104',dr:1000}]});
  per=ym(d);persist();tab='T';render();say('เพิ่มรายการทดสอบที่มีแต่ด้านเดบิตแล้ว งบทดลองจึงไม่สมดุล – กด “แก้ไข” เพื่อเพิ่มด้านเครดิต หรือกด “ลบ” ที่รายการทดสอบ',0)}
 document.addEventListener('click',ev=>{const d=document.querySelector('details.tools');if(!d||!d.open)return;const m=d.querySelector('.menu');if((!m.contains(ev.target)&&!d.querySelector('summary').contains(ev.target))||ev.target.closest('.menu button'))d.open=false});
 document.addEventListener('focusout',ev=>{const d=document.querySelector('details.tools');if(d&&d.open&&ev.relatedTarget&&d.contains(ev.target)&&!d.contains(ev.relatedTarget))d.open=false});
@@ -561,29 +569,30 @@ document.addEventListener('keydown',ev=>{const d=document.querySelector('details
 
 /* ================= ตัวอย่างรายการค้า 18 รายการ (ข้อมูลสมมติ) ================= */
 function loadSample(){const had=E.length;if(had&&!confirm(`โหลดตัวอย่างจะแทนที่รายการที่มีอยู่ ${E.length} รายการ (กดเลิกทำได้ทันทีหลังโหลด) ดำเนินการต่อ?`))return;if(had)snap();
- E=[];nid=1;edit=null;const D=d=>'2026-12-'+pad(d),add=(j,d,ref,desc,L,why)=>E.push({id:nid++,j,d:D(d),ref,desc,why:why||'',L});
+ E=[];nid=1;edit=null;const D=d=>'2026-11-'+pad(d),add=(j,d,ref,desc,L,why)=>E.push({id:nid++,j,d:D(d),ref,desc,why:why||'',L});
  const p=(d,r,s,a)=>add('P',d,r,'ซื้อสินค้าเชื่อ',[{a:'501',dr:a},{a:'201',s,cr:a}]),
  s=(d,r,c,a)=>add('S',d,r,'ขายสินค้าเชื่อ',[{a:'102',s:c,dr:a},{a:'401',cr:a}]),
  r=(d,t,c,a,sb,w)=>add('R',d,'',t,[{a:'101',dr:a},sb?{a:'102',s:sb,cr:a}:{a:c,cr:a}],w),
  c=(d,t,x,a,sb,w)=>add('C',d,'',t,[sb?{a:'201',s:sb,dr:a}:{a:x,dr:a},{a:'101',cr:a}],w),
  g=(d,t,L,w)=>add('G',d,'',t,L,w);
- r(1,'ลงทุนเงินสด','301',200000,'','เจ้าของนำเงินสดมาลงทุน มีการรับเงินสด → สมุดรายวันรับเงิน');
- p(2,'IV-001','2011',50000);p(3,'IV-002','2012',30000);
- c(4,'ค่าเช่าร้าน','504',8000);
- s(5,'S-001','1021',24000);s(6,'S-002','1022',12000);
- r(8,'ขายสินค้าเป็นเงินสด','401',15000,'','ขายสินค้าแต่ได้รับเงินสด จึงไม่ใช่สมุดรายวันขาย (ใช้เฉพาะขายเชื่อ) → สมุดรายวันรับเงิน');
- c(9,'ซื้อสินค้าเป็นเงินสด','501',10000,'','ซื้อสินค้าแต่จ่ายเงินสด จึงไม่ใช่สมุดรายวันซื้อ (ใช้เฉพาะซื้อเชื่อ) → สมุดรายวันจ่ายเงิน');
- c(10,'ค่าขนส่งเข้า','503',1500);
- g(12,'ส่งคืนสินค้าที่ซื้อเชื่อ – สยามเครื่องเขียนขายส่ง',[{a:'201',s:'2011',dr:5000},{a:'502',cr:5000}],'ส่งคืนสินค้าโดยลดหนี้ ไม่มีการรับ/จ่ายเงินสด และไม่ใช่การซื้อ → สมุดรายวันทั่วไป');
- g(13,'รับคืนสินค้าที่ขายเชื่อ – โรงเรียนบ้านสวนวิทยา',[{a:'402',dr:2000},{a:'102',s:'1021',cr:2000}],'รับคืนสินค้าโดยลดหนี้ลูกหนี้ ไม่มีการรับ/จ่ายเงินสด และไม่ใช่การขาย → สมุดรายวันทั่วไป');
- r(15,'รับชำระหนี้ – โรงเรียนบ้านสวนวิทยา','102',10000,'1021');
- g(16,'ซื้อชั้นวางสินค้าเป็นเงินเชื่อ',[{a:'104',dr:6000},{a:'202',cr:6000}],'ซื้ออุปกรณ์ใช้ในร้าน (ไม่ใช่สินค้าเพื่อขาย) เป็นเงินเชื่อ จึงลงสมุดรายวันซื้อไม่ได้ → สมุดรายวันทั่วไป');
- c(18,'ชำระหนี้ – สยามเครื่องเขียนขายส่ง','',20000,'2011');
- c(20,'ค่าสาธารณูปโภค (ค่าน้ำค่าไฟ)','505',2200);
- s(22,'S-003','1023',18000);
- r(25,'รับชำระหนี้ – ร้านก๊อปปี้เซ็นเตอร์','102',12000,'1022');
- c(28,'ถอนใช้ส่วนตัว','302',3000,'','เจ้าของถอนเงินสดไปใช้ส่วนตัว มีการจ่ายเงินสด → สมุดรายวันจ่ายเงิน');
- lastD='';per='2026-12';persist();tab='X';render();say('โหลดตัวอย่าง 18 รายการแล้ว ระบบผ่านรายการไปบัญชีแยกประเภทให้แล้ว และงบทดลองสมดุล (เดบิต = เครดิต = 335,000.00)'+(had?UNDO:NEXT),1)}
+ r(1,'เจ้าของลงทุนด้วยเงินสด','301',200000,'','เจ้าของนำเงินสดมาลงทุน มีการรับเงินสด → สมุดรายวันรับเงิน');
+ c(1,'ซื้อเครื่องใช้สำนักงานเงินสด','104',15000);
+ p(2,'IV-001','2011',40000);p(3,'IV-002','2012',25000);
+ s(4,'S-001','1021',30000);
+ r(5,'ขายสินค้าเงินสด','401',12000,'','ขายสินค้าแต่ได้รับเงินสด จึงไม่ใช่สมุดรายวันขาย (ใช้เฉพาะขายเชื่อ) → สมุดรายวันรับเงิน');
+ s(6,'S-002','1022',18000);
+ c(7,'จ่ายค่าเช่าร้าน','504',8000);
+ c(8,'ชำระหนี้ – บจก.กระดาษไทย','',20000,'2011');
+ r(9,'รับชำระหนี้ – โรงเรียนบ้านสวน','102',15000,'1021');
+ c(10,'จ่ายเงินเดือนพนักงาน','506',9000);
+ c(11,'ซื้อสินค้าเงินสด','501',10000,'','ซื้อสินค้าแต่จ่ายเงินสด จึงไม่ใช่สมุดรายวันซื้อ (ใช้เฉพาะซื้อเชื่อ) → สมุดรายวันจ่ายเงิน');
+ c(12,'จ่ายค่าไฟฟ้า','505',1800);
+ g(13,'ส่งคืนสินค้าให้ร้านปากกาดี',[{a:'201',s:'2012',dr:2000},{a:'502',cr:2000}],'ส่งคืนสินค้าโดยลดหนี้ ไม่มีการรับ/จ่ายเงินสด และไม่ใช่การซื้อ → สมุดรายวันทั่วไป');
+ g(14,'รับคืนสินค้าจากร้านถ่ายเอกสารมิตร',[{a:'402',dr:1000},{a:'102',s:'1022',cr:1000}],'รับคืนสินค้าโดยลดหนี้ลูกหนี้ ไม่มีการรับ/จ่ายเงินสด และไม่ใช่การขาย → สมุดรายวันทั่วไป');
+ r(15,'รับชำระหนี้ – ร้านถ่ายเอกสารมิตร','102',10000,'1022');
+ c(16,'เจ้าของถอนเงินสดใช้ส่วนตัว','302',5000,'','เจ้าของถอนเงินสดไปใช้ส่วนตัว มีการจ่ายเงินสด → สมุดรายวันจ่ายเงิน');
+ g(17,'ซื้อเครื่องใช้สำนักงานเชื่อ (ร้านออฟฟิศ)',[{a:'104',dr:6000},{a:'202',cr:6000}],'ซื้อสินทรัพย์ใช้ในร้าน (ไม่ใช่สินค้าเพื่อขาย) เป็นเงินเชื่อ จึงลงสมุดรายวันซื้อไม่ได้ → สมุดรายวันทั่วไป');
+ lastD='';per='2026-11';persist();tab='X';render();say('โหลดตัวอย่าง 18 รายการแล้ว ระบบผ่านรายการไปบัญชีแยกประเภทให้แล้ว และงบทดลองสมดุล (เดบิต = เครดิต = 311,000.00)'+(had?UNDO:NEXT),1)}
 
 restore();render();
 </script></body></html>
